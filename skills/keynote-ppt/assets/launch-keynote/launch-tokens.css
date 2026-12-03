@@ -1,0 +1,211 @@
+/*
+ * 发布会 Keynote 令牌：references/launch-tokens.md 的 CSS 实现。
+ * 画布固定 1920×1080。页面只能消费这里的变量；需要新值先改 launch-tokens.md 再改这里。
+ * 字体路径相对本文件：../fonts/。
+ */
+
+/* ---------- 字体（全部 OFL，随产物分发） ---------- */
+@font-face { font-family: "Launch Inter"; src: url("../fonts/inter/inter-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Launch Inter"; src: url("../fonts/inter/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Launch Inter"; src: url("../fonts/inter/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Launch Inter"; src: url("../fonts/inter/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Launch Inter"; src: url("../fonts/inter/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Launch Inter"; src: url("../fonts/inter/inter-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+@font-face { font-family: "Launch Barlow Condensed"; src: url("../fonts/barlow-condensed/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Launch Noto SC"; src: url("../fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-300-normal.woff2") format("woff2"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Launch Noto SC"; src: url("../fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Launch Noto SC"; src: url("../fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Launch Noto SC"; src: url("../fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Launch Noto SC"; src: url("../fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+
+:root {
+  /* 1. 背景 */
+  --bg-stage: #000000;
+  --bg-stage-soft: #060606;
+  --bg-ui: #101010;
+  --bg-ui-warm: #151317;
+
+  /* 2. 文字灰阶（5 级，固定） */
+  --ink-1: #f5f5f7;
+  --ink-2: #c7c7cc;
+  --ink-3: #8e8e93;
+  --ink-4: #5c5c60;
+  --ink-5: #2c2c2e;
+
+  /* 3. 强调渐变：结果端最亮或最饱和 */
+  --grad-violet: linear-gradient(90deg, #b6b3bd, #645b8c);
+  --grad-blue-cyan: linear-gradient(90deg, #4382e3, #84e3e4);
+  --grad-teal-green: linear-gradient(90deg, #6ed4a3, #8fdd86);
+  --grad-apple-bar: linear-gradient(90deg, #e4f0f3, #79a8d8 55%, #3756b8);
+  --grad-gemini: linear-gradient(90deg, #4285f4, #b2c7ec 60%, #e5d5b8);
+  --grad-metal: linear-gradient(180deg, #e4e6e7 0%, #b8bbbc 45%, #798594 100%);
+  --grad-ice: linear-gradient(180deg, #dee7ea, #c0d4eb);
+  --grad-lime-area: linear-gradient(90deg, #c2e84b, transparent);
+  --grad-depth-area: linear-gradient(180deg, #0e1f3d, #020712);
+  --grad-green-bar: linear-gradient(90deg, #3d695f, #102825);
+  /* 标题金属渐变：比数字暗，把视觉留给数字（图 01） */
+  --grad-title-dim: linear-gradient(90deg, var(--ink-2), var(--ink-4));
+
+  /* 原型专用背景与数据色（来源图号见 launch-tokens.md §10） */
+  --bg-tint-violet: linear-gradient(180deg, #09090b 0%, #1a1829 100%);
+  --bg-tint-violet-x: linear-gradient(90deg, rgba(22, 21, 38, 0) 0%, rgba(37, 35, 60, .55) 100%);
+  --card-sunken: #050407;
+  --grad-ocean: linear-gradient(180deg, #54a2db 0%, #3f80b6 100%);
+  --grad-drop-blue: linear-gradient(180deg, #0b1820 0%, #72b9c4 100%);
+  --grad-drop-green: linear-gradient(180deg, #0c1a12 0%, #7fd3a2 100%);
+  --data-lime: #c2e84b;
+  --data-lime-mid: #79962b;
+  --data-lime-dark: #141801;
+  --data-ocean-line: #6fa3d8;
+  --data-blue: #8ab4f8;
+  --data-steel: #7b8ca5;
+  --data-up: #5fa585;
+  --data-down: #c27170;
+  --dither-red: #b66867;
+  --dither-red-peak: #d88a86;
+  --dither-blue: #7292c7;
+  --dither-blue-peak: #8eabdd;
+  --dither-violet: #8d78d6;
+  --dither-violet-peak: #b9a4ef;
+  --ui-track: #1d1d24;
+  --ui-tick-on: #a9b5d5;
+  --ui-tick-off: #525256;
+  --ui-selected-text: #e3e6f5;
+  --ui-value-text: #c4cbe5;
+  --ui-on-container: #aabcec;
+  --ui-on-text: #1d2f5f;
+  --feed-bg: linear-gradient(150deg, #080808 35%, #343434 100%);
+  --feed-edge-top: #3b3b3b;
+  --feed-edge-bottom: #1d1d1d;
+  --feed-button: #4a4a4a;
+  --gantt-done: #f4f4f4;
+  --gantt-future: #262628;
+  --gantt-now-pill: #526260;
+  --gantt-now-line: #3b4a44;
+  --gantt-milestone: #3a3a3a;
+  --glow-green: #122d2c;
+  --kw-pink: #b2a2b8;
+  --kw-ice: #b8bcd5;
+  --bento-cell: #1d1d1f;
+  --radius-bento: 28px;
+  /* 图片占位：只在模板里用，交付前必须换成真实素材 */
+  --ph-warm: linear-gradient(135deg, #5a4232, #2a1e17);
+  --ph-dusk: linear-gradient(135deg, #3d3a4a, #17161d);
+  --ph-sand: linear-gradient(180deg, #d9b98d 0%, #a77e55 55%, #4f3824 100%);
+  --ph-sunrise: linear-gradient(180deg, #f2c470 0%, #c9884a 60%, #6f4426 100%);
+  --ph-ember: linear-gradient(135deg, #e7a05b 0%, #9c4f23 70%, #3b1d0e 100%);
+  --ph-aurora: linear-gradient(180deg, #0c2a3a 0%, #2e8a7a 55%, #0a1a20 100%);
+  --ph-paper: #d9d9d9;
+
+  /* 光感页（launch-luminous-grammar.md §1） */
+  --lum-bg: #07080c;
+  --lum-hud: rgba(255, 255, 255, .42);
+  --lum-hud-faint: rgba(255, 255, 255, .16);
+  --lum-brand-violet: #8a4dff;
+  --lum-sky: #9cc8ec;
+  --lum-gold: #e8b84a;
+
+  /* 我方强调色（每页只取一个）；--accent-glow 是它的 15–25% 暗版 */
+  --accent: #7b89d8;
+  --accent-glow: #38286e;
+
+  /* 4. 字体 */
+  --font-latin: "Launch Inter", "Launch Noto SC", sans-serif;
+  --font-cjk: "Launch Noto SC", "Launch Inter", sans-serif;
+  --font-numeral: "Launch Barlow Condensed", "Launch Inter", sans-serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 900;
+
+  /* 4.3 字号阶梯（font-size，px，1920×1080）。
+     原图实测的是字形高度：拉丁数字字形 = 0.73em，中文墨迹 = 0.88em，换算后得到下列值。 */
+  --fs-mega: 360px;     /* 字形 24%H，被曲线遮挡的背景数字（图 03） */
+  --fs-hero: 300px;     /* 字形 20%H，单页单数字（图 12） */
+  --fs-stat: 200px;     /* 字形 13.4%H，数据主数字（图 10）、01/02/03 编号（图 13） */
+  --fs-stat-md: 150px;  /* 字形 10%H，照片墙内数字（图 11） */
+  --fs-stat-sm: 130px;  /* 字形 8.8%H，并排 2–3 个渐变数字（图 05） */
+  --fs-stat-xs: 96px;   /* 卡内数字、基准线两端数字、专利矩阵（图 01 07 11） */
+  --fs-title: 80px;     /* 页标题、结论（图 08） */
+  --fs-title-md: 64px;  /* 中文开场句、节标题（图 13） */
+  --fs-title-sm: 48px;  /* 说明句、两行结论、阶段标题（图 02 03 05） */
+  --fs-label: 32px;
+  --fs-body: 28px;      /* 右侧解释段落（图 07） */
+  --fs-caption: 24px;
+  --fs-legal: 18px;
+
+  /* 5. 线 */
+  --line-w: 2px;
+  --line-structure: #2c2c2e;
+  --line-faint: #1a1a1c;
+
+  /* 6. 形状 */
+  --bar-h-thin: 12px;
+  --bar-h-gantt: 66px;
+  --radius-card: 20px;
+
+  /* 7. 版心 */
+  --margin-x: 144px;
+  --margin-top: 112px;
+
+  /* 8. 动效 */
+  --ease-launch: cubic-bezier(.16, 1, .3, 1);
+  --dur-narrative: 900ms;
+  --dur-count: 1400ms;
+}
+
+/* ---------- 画布 ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1c1c1e; }
+body { padding: 64px 0; font-family: var(--font-cjk); color: var(--ink-1); }
+.deck { display: grid; gap: 64px; justify-content: center; }
+.slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-stage);
+  font-family: var(--font-cjk);
+  -webkit-font-smoothing: antialiased;
+}
+.slide h1, .slide h2, .slide h3, .slide p { margin: 0; font-weight: inherit; }
+.num { font-family: var(--font-latin); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1; }
+.grad-text { -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 背景光：必须来自本页强调色，位置固定右下或底部 */
+.stage-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 70% 60% at 85% 100%, var(--accent-glow) 0%, transparent 60%);
+  opacity: .55;
+}
+
+/* 文字三层：条件小字 → 结论 → 标签/免责 */
+.condition { font-size: var(--fs-caption); color: var(--ink-3); line-height: 1.4; }
+.legal {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  bottom: 48px;
+  font-size: var(--fs-legal);
+  line-height: 1.5;
+  color: var(--ink-4);
+}
+
+/* 线没有硬端点 */
+.fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.fade-down { -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+
+/* ---------- 动效：只在 .is-animated 下生效，静态终态完整 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .is-animated [data-enter] { animation: launch-enter var(--dur-narrative) var(--ease-launch) both; }
+  .is-animated [data-enter="blur"] { animation-name: launch-blur; }
+  .is-animated [data-enter="grow"] { animation-name: launch-grow; transform-origin: left center; }
+}
+@keyframes launch-enter { from { opacity: 0; transform: translateY(24px); } }
+@keyframes launch-blur { from { opacity: 0; filter: blur(12px); } }
+@keyframes launch-grow { from { transform: scaleX(0); } }

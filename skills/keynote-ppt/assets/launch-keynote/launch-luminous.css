@@ -1,0 +1,31 @@
+/*
+ * 光感模板样式：画布由 launch-luminous.js 绘制，这里只管文字层。
+ * 文字永远比光安静：白或灰、细体或常规体、不发光、不加渐变（L10 的“我方半句”除外）。
+ */
+.s-lum { background: var(--lum-bg); }
+.lum-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.lt { position: absolute; margin: 0; font-family: var(--font-latin); color: var(--ink-1); line-height: 1.2; }
+.ty-display { font-size: var(--fs-title); font-weight: var(--fw-light); letter-spacing: .03em; text-transform: uppercase; line-height: 1.08; }
+.ty-display-cjk { font-family: var(--font-cjk); font-size: var(--fs-title); font-weight: var(--fw-light); line-height: 1.2; }
+.ty-title { font-size: var(--fs-title-md); font-weight: var(--fw-regular); line-height: 1.2; }
+.ty-title-sm { font-size: var(--fs-title-sm); font-weight: var(--fw-regular); line-height: 1.25; }
+.ty-body { font-size: var(--fs-body); color: var(--ink-2); line-height: 1.5; }
+.ty-label { font-size: var(--fs-caption); color: var(--ink-2); line-height: 1.4; }
+.ty-micro { font-size: var(--fs-legal); color: var(--ink-3); line-height: 1.45; }
+.ty-mono { font-variant-numeric: tabular-nums; letter-spacing: .08em; text-transform: uppercase; }
+.ty-num-thin { font-size: var(--fs-stat); font-weight: var(--fw-light); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ty-num { font-size: var(--fs-stat-xs); font-weight: var(--fw-light); letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.c-violet { color: var(--lum-brand-violet); }
+.c-sky { color: var(--lum-sky); }
+.c-gold { color: var(--lum-gold); }
+.center { transform: translateX(-50%); text-align: center; }
+.chip-on { display: inline-block; padding: 8px 16px; border-radius: 10px; background: var(--ink-1); color: #0a0a0a; font-size: var(--fs-legal); font-weight: var(--fw-semibold); letter-spacing: .08em; }
+.capsule { display: inline-block; padding: 10px 22px; border-radius: 999px; border: 2px solid var(--ink-4); color: var(--ink-3); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
+.capsule.on { border-color: var(--lum-gold); color: var(--lum-gold); }
+.skew-plate { position: absolute; left: 220px; width: 360px; height: 74px; transform: skewX(-32deg); border: 2px solid transparent; border-radius: 8px; background: linear-gradient(#0e0e12, #0e0e12) padding-box, linear-gradient(90deg, #7b6cff, #c9a0ff) border-box; }
+.skew-label { position: absolute; left: 250px; font-size: var(--fs-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-1); }
+.skew-label small { display: block; font-family: var(--font-cjk); font-size: var(--fs-legal); color: var(--ink-3); letter-spacing: 0; text-transform: none; }
+.ring-o { display: inline-block; width: .78em; height: .78em; vertical-align: -.04em; position: relative; }
+.ring-o i { position: absolute; top: 0; width: .62em; height: .78em; border: 3px solid currentColor; border-radius: 50%; }
+.ring-o i:nth-child(1) { left: -.04em; } .ring-o i:nth-child(2) { left: .08em; } .ring-o i:nth-child(3) { left: .2em; }
+.ph-slot { position: absolute; border-radius: 12px; background: var(--ph-dusk); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }

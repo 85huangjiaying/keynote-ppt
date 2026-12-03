@@ -1,0 +1,56 @@
+{
+  "project": "example-deck",
+  "audience": "decision-makers",
+  "message": "观众离场后应能复述的一句话",
+  "narrative_arc": "question-to-model-to-evidence-to-action",
+  "format": "speaker-led",
+  "canvas": [
+    1600,
+    900
+  ],
+  "preset": "general",
+  "design_direction": "approved-direction-id",
+  "status_summary": "outline",
+  "pages": [
+    {
+      "page": 1,
+      "id": "cover",
+      "status": "outline",
+      "role": "cover",
+      "claim": "本页完整结论",
+      "real_copy": {
+        "title": "真实标题",
+        "subtitle": "只有承担信息职责时才保留"
+      },
+      "evidence": [],
+      "source": [],
+      "visual_model": "material-object-and-title-mass",
+      "narrative_role": "establish-question",
+      "primary_focal": "title-or-hero-object",
+      "locked_invariants": [
+        "reading-order",
+        "primary-anchor",
+        "visual-topology"
+      ],
+      "review_notes": [],
+      "visual_contract": {
+        "relation": "single_number",
+        "form": "F4 行星边缘光 · P04（发布会 / 光感 preset 必填；general 可省略）",
+        "encoding": {
+          "none": "单个大数字，无几何编码"
+        },
+        "focus": "地平线弧光托起的主数字：本页唯一结论",
+        "demoted": [
+          "无：单主体页"
+        ],
+        "reference_cards": [
+          "pin:008"
+        ],
+        "references": [
+          "102",
+          "252"
+        ]
+      }
+    }
+  ]
+}

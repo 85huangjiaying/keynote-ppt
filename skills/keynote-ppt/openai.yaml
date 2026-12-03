@@ -1,0 +1,4 @@
+interface:
+  display_name: "科技史感 PPT 设计器"
+  short_description: "从真实文案线框、图片对象到可验证渲染，制作高完成度演示"
+  default_prompt: "使用 $tech-history-ppt-designer 从 Content Contract、Visual Thesis 和真实文案线框开始，先做三个真实封面与五页系统预览；为关键图片建立主体与 Image Object Contract，通过保真锁、三向图片处理比稿、语义图形和美术总监审稿完成可验证交付。"

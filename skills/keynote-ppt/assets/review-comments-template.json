@@ -1,0 +1,14 @@
+{
+  "project": "example-deck",
+  "pass": "wireframe",
+  "comments": [
+    {
+      "page": 1,
+      "type": "structure",
+      "status": "open",
+      "comment": "指出具体对象与需要改变的结果",
+      "decision": "",
+      "resolved_at": ""
+    }
+  ]
+}

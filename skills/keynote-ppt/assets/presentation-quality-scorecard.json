@@ -1,0 +1,53 @@
+{
+  "version": "4.0",
+  "fatal_defects_cap": 49,
+  "ai_palette_cap": 69,
+  "release_thresholds": {
+    "internal_draft": 50,
+    "user_review": 75,
+    "formal_delivery": 85
+  },
+  "weights": {
+    "content_claim": 14,
+    "diagram_explanatory_power": 16,
+    "image_subject_and_compositing": 15,
+    "typography_and_spacing": 14,
+    "composition_and_rhythm": 15,
+    "color_and_material_language": 9,
+    "anti_ai_taste": 8,
+    "technical_qa": 9
+  },
+  "fatal_defects": [
+    "text_overlap",
+    "text_clipping",
+    "subject_accidentally_clipped",
+    "hard_rectangular_image_edge",
+    "diagram_line_not_connected_to_node",
+    "unreadable_primary_title",
+    "export_differs_materially_from_preview",
+    "not_reviewed_at_100_percent",
+    "accidental_large_dead_zone_on_reading_first_slide",
+    "title_content_collision",
+    "screenshot_only_pptx_claimed_editable",
+    "real_copy_wireframe_skipped",
+    "current_render_evidence_missing",
+    "design_spec_drift_unresolved",
+    "parameterized_frame_failed_boundary_case"
+  ],
+  "ai_palette_blockers": [
+    "unjustified_blue_purple_neon_palette",
+    "same_blue_purple_gradient_on_every_slide",
+    "all_objects_use_outer_glow",
+    "high_chroma_area_uncontrolled",
+    "color_has_no_semantic_or_material_source",
+    "hierarchy_disappears_in_grayscale"
+  ],
+  "layout_density_blockers": [
+    "unassigned_rectangular_dead_zone",
+    "support_cards_repeat_existing_information",
+    "same_three_card_template_on_consecutive_slides",
+    "title_and_first_content_gap_unmeasured",
+    "visual_weight_imbalanced",
+    "speaker_led_slide_filled_with_small_explanatory_text"
+  ]
+}

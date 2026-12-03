@@ -1,0 +1,9 @@
+{
+  "schema": "frame-props-schema-template.json",
+  "cases": [
+    {"id": "title-short", "props": {"title_line_1": "Agent", "title_line_2": "系统"}},
+    {"id": "title-long", "props": {"title_line_1": "从语言模型到", "title_line_2": "持续行动的智能体系统"}},
+    {"id": "body-max", "props": {"subtitle": "智能体把上下文、工具、执行反馈和循环控制组合成可持续推进任务的运行系统，并在每轮结果中重新判断下一步。"}},
+    {"id": "latin-long-word", "props": {"title_line_1": "ContextEngineering", "title_line_2": "OrchestrationLoop"}}
+  ]
+}

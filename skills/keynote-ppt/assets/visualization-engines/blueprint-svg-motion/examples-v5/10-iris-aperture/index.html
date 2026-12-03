@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>光圈：f 值是焦距与入口瞳直径的比值</title><style>
+:root{--paper:#fbfbfb;--blue:#1342ff;--soft:#b9c7fd;--pale:#eef1ff;--ink:#171717;--grid:rgba(19,66,255,.13);--mono:"Courier New",ui-monospace,monospace;--serif:Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:var(--serif);padding:22px}.plate{width:min(1500px,100%);margin:auto;border:1px dotted rgba(19,66,255,.32);background-image:radial-gradient(circle,var(--grid) .55px,transparent .7px);background-size:5px 5px;position:relative;overflow:hidden}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:680px}.canvas{min-width:0;display:grid;place-items:center;border-right:1px dotted rgba(19,66,255,.28)}svg{display:block;width:100%;height:auto;max-height:780px}svg *{vector-effect:non-scaling-stroke}.s{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.s2{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.paper{fill:var(--paper);stroke:var(--blue);stroke-width:1.5}.pale{fill:var(--pale);stroke:var(--blue);stroke-width:1.5}.soft{fill:var(--soft);stroke:var(--blue);stroke-width:1.5}.blue{fill:var(--blue)}.dash{fill:none;stroke:var(--blue);stroke-width:1.25;stroke-dasharray:7 6}.guide{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:3 4;opacity:.38}.label{font:17px/1 var(--mono);letter-spacing:1.1px;fill:var(--blue)}.micro{font:12px/1 var(--mono);letter-spacing:.65px;fill:var(--blue)}.tiny{font:10px/1 var(--mono);letter-spacing:.45px;fill:var(--blue)}.aside{padding:32px 28px;background:rgba(251,251,251,.86)}.eyebrow{font:11px/1 var(--mono);letter-spacing:1.2px;color:var(--blue);text-transform:uppercase}.aside h1{font:400 30px/1.06 var(--serif);margin:13px 0 20px}.aside p{font-size:15px;line-height:1.62;margin:0 0 18px}.aside ol{padding-left:20px;margin:14px 0 20px}.aside li{font-size:14px;line-height:1.5;margin:0 0 9px}.fact{border-top:1px dotted rgba(19,66,255,.38);padding-top:15px;margin-top:20px;font:11px/1.55 var(--mono);color:var(--blue)}.controls{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px dotted rgba(19,66,255,.32);font:12px/1 var(--mono);color:var(--blue);background:rgba(251,251,251,.94)}button{font:inherit;color:var(--blue);background:transparent;border:1px solid rgba(19,66,255,.55);padding:7px 10px;cursor:pointer}button:hover{background:var(--blue);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(19,66,255,.35);outline-offset:3px}input[type=range]{flex:1;accent-color:var(--blue);min-width:160px}.readout{min-width:64px;text-align:right}.meta{position:absolute;left:9px;top:10px;writing-mode:vertical-rl;font:10px/1 var(--mono);color:rgba(0,0,0,.45);z-index:3}@media(max-width:980px){body{padding:7px}.layout{grid-template-columns:1fr}.canvas{border-right:0;border-bottom:1px dotted rgba(19,66,255,.28)}.aside{padding:24px}.controls{flex-wrap:wrap}}
+</style></head><body><div class="plate"><span class="meta">FIG_10</span><div class="layout"><main class="canvas"><svg id="scene" role="img" aria-labelledby="scene-title scene-desc" viewBox="0 0 1000 650"><title id="scene-title">光圈：f 值是焦距与入口瞳直径的比值</title><desc id="scene-desc">可暂停、可拖动时间轴的技术原理动画。</desc><text class="label" x="55" y="55">IRIS DIAPHRAGM / APERTURE RATIO</text><path class="guide" d="M55 70H945"/><g transform="translate(65 100)"><text class="micro" x="95" y="0">FRONT VIEW / 8 RIGID BLADES</text><defs><mask id="iris-mask" maskUnits="userSpaceOnUse" x="35" y="35" width="450" height="450"><rect x="35" y="35" width="450" height="450" fill="white"/><circle id="mask-opening" cx="260" cy="260" r="70" fill="black"/></mask></defs><circle class="paper" cx="260" cy="260" r="215"/><g id="blades" mask="url(#iris-mask)"></g><circle id="opening" cx="260" cy="260" r="70" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/><text id="fnumber" class="label" x="110" y="520"></text><text class="tiny" x="122" y="548">DASHED CIRCLE = EQUIVALENT ENTRANCE PUPIL</text></g><g transform="translate(570 135)"><text class="micro" x="0" y="0">SIDE VIEW / SCHEMATIC RAY BUNDLE</text><path class="paper" d="M0 120H65L145 40H170L250 120H355V300H250L170 380H145L65 300H0Z"/><rect id="stop-top" class="soft" x="158" y="70" width="8" height="80"/><rect id="stop-bottom" class="soft" x="158" y="270" width="8" height="80"/><path id="cone" fill="rgba(19,66,255,.15)" stroke="var(--blue)"/><text class="micro" x="0" y="420">f = 50 mm</text><text id="diam" class="micro" x="0" y="445"></text><text class="micro" x="0" y="470">N = f / D</text></g></svg></main><aside class="aside"><div class="eyebrow">Making Software-style validation</div><h1>光圈：f 值是焦距与入口瞳直径的比值</h1><p>光圈叶片改变有效开口直径。焦距不变时，开口直径越大，f 值越小；开口越小，f 值越大。动画同步显示叶片、光束锥和 N=f/D 的数值关系。</p><ol><li>八片叶片围绕光轴同步转动。</li><li>中央有效开口直径连续变化。</li><li>用固定 50 mm 焦距实时计算 f 值。</li></ol><div class="fact">这是入口瞳关系的教学示意，不把真实镜头内部的瞳放大率和叶片厚度假装成精确光学设计。</div></aside><div class="controls"><button id="restart" type="button" aria-label="从头播放动画">RESTART</button><button id="toggle" type="button" aria-label="暂停动画">PAUSE</button><span>TIME</span><input id="progress" type="range" aria-label="动画时间轴" min="0" max="1" step="0.001" value="0"><span class="readout" id="readout" role="status" aria-live="off">0.00s</span></div></div></div><script>window.DURATION=5.4;</script><script>
+const g=document.querySelector('#blades'),NS='http://www.w3.org/2000/svg',BLADE_D='M430 220 C365 198 306 208 242 247 C282 278 337 309 406 321 L430 300 Z',FRONT_SCALE=7,SIDE_SCALE=6;for(let i=0;i<8;i++){const outer=document.createElementNS(NS,'g'),blade=document.createElementNS(NS,'path');outer.setAttribute('transform',`rotate(${i*45} 260 260)`);blade.setAttribute('class','pale');blade.setAttribute('d',BLADE_D);blade.dataset.i=i;outer.append(blade);g.append(outer)}let state={};window.renderScene=p=>{const cycleP=p>=1?0:p,open=.5-.5*Math.cos(2*Math.PI*cycleP),D=12+18*open,f=50,N=f/D,r=FRONT_SCALE*D/2,bladeAngle=-16+25*open;[...g.children].forEach(outer=>outer.firstElementChild.setAttribute('transform',`rotate(${bladeAngle} 430 260)`));document.querySelector('#opening').setAttribute('r',r);document.querySelector('#mask-opening').setAttribute('r',r);document.querySelector('#fnumber').textContent=`EQUIV. DIAMETER ${D.toFixed(1)} mm · f/${N.toFixed(1)}`;const half=SIDE_SCALE*D/2,gapTop=210-half,gapBottom=210+half;document.querySelector('#stop-top').setAttribute('height',Math.max(0,gapTop-70));document.querySelector('#stop-bottom').setAttribute('y',gapBottom);document.querySelector('#stop-bottom').setAttribute('height',Math.max(0,350-gapBottom));document.querySelector('#cone').setAttribute('d',`M0 125 L158 ${gapTop} L350 190 L350 230 L158 ${gapBottom} L0 295Z`);document.querySelector('#diam').textContent='D = '+D.toFixed(1)+' mm · N = '+N.toFixed(2);state={p:cycleP,open,r,D,N,product:N*D,half,gapTop,gapBottom,stopGap:gapBottom-gapTop,bladeAngle,frontScale:FRONT_SCALE,sideScale:SIDE_SCALE,bladePath:BLADE_D}};window.evaluateQA=()=>({topic:'aperture',checks:{ratioIdentity:Math.abs(state.product-50)<1e-9,openingMapping:Math.abs(state.r-state.frontScale*state.D/2)<1e-9,bladeCount:document.querySelector('#blades').children.length===8,stopGapMatchesDiameter:Math.abs(state.stopGap-state.sideScale*state.D)<1e-9,bladePathRigid:[...document.querySelector('#blades').children].every(x=>x.firstElementChild.getAttribute('d')===state.bladePath)},metrics:state});</script><script>
+(() => {
+ const slider=document.querySelector('#progress');
+ const readout=document.querySelector('#readout');
+ const toggle=document.querySelector('#toggle');
+ const restart=document.querySelector('#restart');
+ let manual=false, paused=false, start=performance.now(), p=0, raf=0, renderCount=0;
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ const smooth=t=>t*t*(3-2*t);
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const durationSeconds=()=>{const n=Number(window.DURATION);return Number.isFinite(n)&&n>0?n:1};
+ const durationMs=()=>durationSeconds()*1000;
+ const cleanProgress=v=>{const n=Number(v);return Number.isFinite(n)?clamp(n):0};
+ window.MotionMath={clamp,lerp,smooth,ease};
+ function syncUI(){
+   slider.value=String(p);
+   const seconds=p*durationSeconds();
+   readout.textContent=seconds.toFixed(2)+'s';
+   slider.setAttribute('aria-valuenow',p.toFixed(3));
+   slider.setAttribute('aria-valuetext',seconds.toFixed(2)+' seconds');
+   toggle.textContent=(paused||manual)?'PLAY':'PAUSE';
+   toggle.setAttribute('aria-label',(paused||manual)?'播放动画':'暂停动画');
+ }
+ function render(){window.renderScene(p);renderCount++;syncUI()}
+ function updateFromClock(now=performance.now()){
+   const ms=durationMs();
+   p=((((now-start)%ms)+ms)%ms)/ms;
+ }
+ function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ function ensureLoop(){if(!raf&&!manual&&!paused)raf=requestAnimationFrame(loop)}
+ function loop(now){
+   raf=0;
+   if(manual||paused)return;
+   updateFromClock(now);
+   window.renderScene(p);renderCount++;syncUI();
+   ensureLoop();
+ }
+ function playFromCurrent(){
+   if(!manual&&!paused){ensureLoop();return}
+   manual=false;paused=false;start=performance.now()-p*durationMs();syncUI();ensureLoop();
+ }
+ function pauseAtCurrent(){
+   if(!manual&&!paused)updateFromClock(performance.now());
+   paused=true;manual=false;stopLoop();render();
+ }
+ function restartNow(){
+   stopLoop();manual=false;paused=false;p=0;start=performance.now();render();ensureLoop();
+ }
+ slider.addEventListener('input',()=>{stopLoop();manual=true;paused=true;p=cleanProgress(slider.value);render()});
+ toggle.addEventListener('click',()=>{if(paused||manual)playFromCurrent();else pauseAtCurrent()});
+ restart.addEventListener('click',restartNow);
+ window.Explainer={
+   setProgress(v){stopLoop();manual=true;paused=true;p=cleanProgress(v);render()},
+   getProgress(){return p},
+   isPlaying(){return !paused&&!manual},
+   play(){playFromCurrent()},
+   pause(){pauseAtCurrent()},
+   restart(){restartNow()},
+   qa(){return window.evaluateQA()},
+   debug(){return {rafActive:Boolean(raf),renderCount,manual,paused,durationSeconds:durationSeconds()}}
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){manual=true;paused=true;p=.5}
+ render();window.__EXPLAINER_READY__=true;ensureLoop();
+})();
+</script></body></html>

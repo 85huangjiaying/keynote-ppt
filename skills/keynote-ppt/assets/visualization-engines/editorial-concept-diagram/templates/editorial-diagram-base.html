@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editorial Concept Diagram</title>
+  <style>
+    :root {
+      --paper: #fbfbfa;
+      --ink: #202024;
+      --muted: #9b9ba1;
+      --structure: #b8b8bc;
+      --pink: #f0d0df;
+      --blue: #cde1f9;
+      --coral: #ebc3be;
+      --mint: #d8eadf;
+      --butter: #f1e4bd;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #efefed;
+      color: var(--ink);
+      font-family: "SFMono-Regular", "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    .diagram {
+      width: min(100%, 1200px);
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+    }
+
+    .structure {
+      fill: none;
+      stroke: var(--structure);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .rail {
+      opacity: .94;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,.035));
+    }
+
+    .relation-line {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .endpoint { fill: var(--ink); }
+
+    .label {
+      fill: var(--ink);
+      font-size: 18px;
+      font-weight: 450;
+      letter-spacing: .075em;
+    }
+
+    .role {
+      fill: var(--muted);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: .075em;
+    }
+
+    .quote {
+      fill: var(--ink);
+      font-size: 19px;
+      font-weight: 450;
+      letter-spacing: .07em;
+    }
+
+    .caption {
+      fill: var(--ink);
+      font-size: 18px;
+      font-weight: 450;
+      letter-spacing: .07em;
+    }
+  </style>
+</head>
+<body>
+  <main class="diagram">
+    <svg viewBox="0 0 1200 600" role="img" aria-labelledby="diagram-title diagram-desc">
+      <title id="diagram-title">Editorial concept diagram</title>
+      <desc id="diagram-desc">Replace this template with a semantic diagram based on the user content.</desc>
+
+      <!-- 1. Structural geometry -->
+      <!-- 2. Pastel rails -->
+      <!-- 3. Relationship lines and endpoints -->
+      <!-- 4. Labels, roles, quotes, and caption -->
+    </svg>
+  </main>
+</body>
+</html>

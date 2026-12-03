@@ -1,0 +1,59 @@
+{
+  "asset_id": "representative-image-01",
+  "source": {
+    "path": "assets/source/representative-image.png",
+    "role": "hero",
+    "subject": "真实主体",
+    "subject_bbox_norm": [0.18, 0.05, 0.62, 0.9],
+    "focal_point_norm": [0.47, 0.28],
+    "must_preserve": ["身份", "表情", "关键标识"],
+    "source_preservation": "不重绘、不镜像、不改文字"
+  },
+  "shared_frame": {
+    "canvas": [1600, 900],
+    "real_copy": "使用同一条真实标题",
+    "subject_scale": "constant",
+    "review_distance": ["25-percent", "100-percent"]
+  },
+  "directions": [
+    {
+      "id": "documentary",
+      "object_mode": "full-bleed",
+      "integrity_lock": "color-faithful",
+      "extraction_mode": "crop",
+      "edge_language": "native",
+      "support_substrate": "none",
+      "texture_scope": "none",
+      "question": "原始场景和证据是否比材料化更有说服力"
+    },
+    {
+      "id": "photographic-object",
+      "object_mode": "photographic-cutout",
+      "integrity_lock": "pixel-faithful",
+      "extraction_mode": "alpha-cutout",
+      "edge_language": "paper-border",
+      "support_substrate": "shadow-only",
+      "texture_scope": "background-only",
+      "question": "主体物件化后是否仍保真，并建立明确前后层次"
+    },
+    {
+      "id": "material-collage",
+      "object_mode": "material-collage",
+      "integrity_lock": "pixel-faithful",
+      "extraction_mode": "alpha-cutout",
+      "edge_language": "clean-scissor",
+      "support_substrate": "paper-offset",
+      "texture_scope": "support-only",
+      "question": "主体与一到两个语义道具能否形成完整关系，而不是素材堆积"
+    }
+  ],
+  "decision": {
+    "selected_direction": "",
+    "visual_thesis_support": "",
+    "family_id": "",
+    "locked_edge_language": "",
+    "locked_shadow_geometry": {},
+    "locked_texture_scope": "",
+    "rejected_reasons": []
+  }
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mechanical Keyswitch — Technical Motion Study</title>
+<style>
+  :root{
+    --paper:#fbfbfb;
+    --blue:#1342ff;
+    --blue-2:#7691ff;
+    --blue-3:#b9c7fd;
+    --pale:#eef1ff;
+    --ink:#171717;
+    --grid:rgba(19,66,255,.14);
+    --mono:"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+  body{display:grid;place-items:center;padding:24px;font-family:var(--mono)}
+  .shell{width:min(1440px,100%);border:1px dotted rgba(19,66,255,.25);background-image:radial-gradient(circle,var(--grid) .58px,transparent .72px);background-size:5px 5px;position:relative;overflow:hidden}
+  svg{display:block;width:100%;height:auto}
+  svg *{vector-effect:non-scaling-stroke}
+  .s{fill:none;stroke:var(--blue);stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+  .s2{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .pale{fill:var(--pale);stroke:var(--blue);stroke-width:1.45}
+  .mid{fill:var(--blue-3);stroke:var(--blue);stroke-width:1.45}
+  .active{fill:var(--blue-2);stroke:var(--blue);stroke-width:1.45}
+  .paper{fill:var(--paper);stroke:var(--blue);stroke-width:1.45}
+  .dash{fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:7 6}
+  .label{font:16px/1 var(--mono);fill:var(--blue);letter-spacing:1.4px}
+  .micro{font:11px/1 var(--mono);fill:var(--blue);letter-spacing:.7px}
+  .meta{position:absolute;inset:0;pointer-events:none;font:11px/1 var(--mono);color:rgba(0,0,0,.45)}
+  .fig{position:absolute;left:10px;top:12px;writing-mode:vertical-rl}
+  .name{position:absolute;right:10px;top:12px;writing-mode:vertical-rl}
+  .controls{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px dotted rgba(19,66,255,.25);background:rgba(251,251,251,.92);color:var(--blue);font:12px/1 var(--mono)}
+  button{font:inherit;color:var(--blue);background:transparent;border:1px solid rgba(19,66,255,.55);padding:7px 10px;cursor:pointer}
+  button:hover{background:var(--blue);color:white}
+  input[type="range"]{width:min(480px,45vw);accent-color:var(--blue)}
+  .readout{min-width:54px;text-align:right}
+  @media (max-width:800px){body{padding:8px}.controls{flex-wrap:wrap}.label{font-size:18px}.micro{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="meta"><span class="fig">FIG_008</span><span class="name">[ MECHANICAL KEYSWITCH ]</span></div>
+  <svg id="scene" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+    <title id="title">Mechanical keyswitch and finger press</title>
+    <desc id="desc">A looping technical diagram showing a finger depressing a keycap while a synchronized section view compresses a spring and closes electrical contacts.</desc>
+
+    <defs>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M0 8 8 0" class="s" opacity=".18"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+      </marker>
+    </defs>
+
+    <!-- LEFT: isometric interaction view -->
+    <g id="interaction" transform="translate(35 35)">
+      <text class="label" x="84" y="50">HUMAN INPUT / KEY TRAVEL</text>
+      <path class="dash" d="M70 66H615" opacity=".45"/>
+
+      <!-- keyboard deck -->
+      <path class="paper" d="M94 525 414 340 657 480 337 665Z"/>
+      <path class="pale" d="M337 665 657 480v20L337 685Z"/>
+      <path class="pale" d="M94 525 337 665v20L94 545Z"/>
+
+      <!-- left key -->
+      <g transform="translate(65 30)">
+        <path class="paper" d="M160 430 270 367 360 419 250 482Z"/>
+        <path class="pale" d="M250 482 360 419v39L250 521Z"/>
+        <path class="pale" d="M160 430 250 482v39l-90-52Z"/>
+        <path class="s" d="M160 430 270 367 360 419 250 482Z"/>
+        <text class="label" x="245" y="430" transform="rotate(29 245 430)">E</text>
+      </g>
+
+      <!-- right key -->
+      <g transform="translate(210 113)">
+        <path class="paper" d="M160 430 270 367 360 419 250 482Z"/>
+        <path class="pale" d="M250 482 360 419v39L250 521Z"/>
+        <path class="pale" d="M160 430 250 482v39l-90-52Z"/>
+        <path class="s" d="M160 430 270 367 360 419 250 482Z"/>
+        <text class="label" x="245" y="430" transform="rotate(29 245 430)">Y</text>
+      </g>
+
+      <!-- moving centre keycap -->
+      <g id="moving-key">
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0;0,30;0,0" dur="2.5s" begin="2s"
+          keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+          calcMode="spline" repeatCount="indefinite"/>
+        <path class="paper" d="M305 356 415 293 505 345 395 408Z"/>
+        <path class="mid" d="M395 408 505 345v39L395 447Z"/>
+        <path class="pale" d="M305 356 395 408v39l-90-52Z"/>
+        <path class="s" d="M305 356 415 293 505 345 395 408Z"/>
+        <text class="label" x="389" y="356" transform="rotate(29 389 356)">K</text>
+      </g>
+
+      <!-- finger: rigid approach plus compliant tip morph -->
+      <g id="finger-rigid">
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0;0,24;0,0" dur="2.5s" begin="2s"
+          keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+          calcMode="spline" repeatCount="indefinite"/>
+        <path class="paper" d="M565 75c54 17 92 53 103 99 8 33 1 66-14 98-19 42-39 79-50 119-8 31-7 65-28 89-28 32-82 37-118 14-30-18-43-54-32-87l28-86c7-22 11-44 5-66-7-23-18-45-17-69 2-50 55-128 123-111Z"/>
+        <path class="mid" d="M399 327c9-26 31-43 57-44 31-2 60 19 70 49 8 25 1 53-18 70-23 20-60 21-84 2-24-19-34-50-25-77Z">
+          <animate attributeName="d"
+            values="M399 327c9-26 31-43 57-44 31-2 60 19 70 49 8 25 1 53-18 70-23 20-60 21-84 2-24-19-34-50-25-77Z;M395 351c10-21 32-34 59-34 32 0 61 16 71 40 6 15 4 31-4 44-18 14-39 21-66 21-29 0-51-8-66-25-5-15-3-31 6-46Z;M399 327c9-26 31-43 57-44 31-2 60 19 70 49 8 25 1 53-18 70-23 20-60 21-84 2-24-19-34-50-25-77Z"
+            dur="2.5s" begin="2s"
+            keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+            calcMode="spline" repeatCount="indefinite"/>
+        </path>
+        <path class="s" d="M565 75c54 17 92 53 103 99 8 33 1 66-14 98-19 42-39 79-50 119-8 31-7 65-28 89-28 32-82 37-118 14-30-18-43-54-32-87l28-86c7-22 11-44 5-66-7-23-18-45-17-69 2-50 55-128 123-111Z"/>
+      </g>
+
+      <path class="s" d="M427 150v102" marker-end="url(#arrow)"/>
+      <text class="micro" x="360" y="135">APPLIED FORCE</text>
+      <path class="s" d="M586 595H456" marker-end="url(#arrow)"/>
+      <text class="micro" x="475" y="622">30 SVG UNIT TRAVEL</text>
+    </g>
+
+    <!-- divider -->
+    <path class="dash" d="M708 78V730" opacity=".42"/>
+
+    <!-- RIGHT: section view -->
+    <g id="section" transform="translate(760 50)">
+      <text class="label" x="15" y="36">SECTION / CAUSAL MECHANISM</text>
+      <path class="dash" d="M15 52H580" opacity=".45"/>
+
+      <!-- fixed keyboard plate -->
+      <path class="pale" d="M88 470H500v26H88Z"/>
+      <path fill="url(#hatch)" stroke="var(--blue)" stroke-width="1.45" d="M88 470H500v26H88Z"/>
+      <text class="micro" x="505" y="488">MOUNTING PLATE</text>
+
+      <!-- fixed housing -->
+      <path class="paper" d="M178 265h225l28 57v225H150V322Z"/>
+      <path class="pale" d="M150 322h281v26H150Z"/>
+      <path class="s" d="M178 265h225l28 57v225H150V322Z"/>
+      <text class="micro" x="438" y="334">TOP HOUSING</text>
+
+      <!-- moving keycap and stem -->
+      <g id="section-moving">
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0;0,30;0,0" dur="2.5s" begin="2s"
+          keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+          calcMode="spline" repeatCount="indefinite"/>
+        <path class="paper" d="M142 145h296l-26 92H168Z"/>
+        <path class="pale" d="M168 237h244v24H168Z"/>
+        <path class="s" d="M142 145h296l-26 92H168Z"/>
+        <path class="active" d="M260 237h63v132h-63Z"/>
+        <path class="paper" d="M274 369h35v54h-35Z"/>
+        <text class="micro" x="449" y="190">KEYCAP</text>
+        <text class="micro" x="332" y="300">STEM / SLIDER</text>
+      </g>
+
+      <!-- spring changes pitch, endpoints remain fixed -->
+      <path id="spring" class="s2" d="M291 371 C250 381 332 391 291 401 C250 411 332 421 291 431 C250 441 332 451 291 461 C250 471 332 481 291 491 C250 501 332 511 291 521">
+        <animate attributeName="d"
+          values="M291 371 C250 381 332 391 291 401 C250 411 332 421 291 431 C250 441 332 451 291 461 C250 471 332 481 291 491 C250 501 332 511 291 521;M291 401 C250 408 332 415 291 422 C250 429 332 436 291 443 C250 450 332 457 291 464 C250 471 332 478 291 485 C250 492 332 499 291 506;M291 371 C250 381 332 391 291 401 C250 411 332 421 291 431 C250 441 332 451 291 461 C250 471 332 481 291 491 C250 501 332 511 291 521"
+          dur="2.5s" begin="2s"
+          keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+          calcMode="spline" repeatCount="indefinite"/>
+      </path>
+      <text class="micro" x="58" y="418">RETURN SPRING</text>
+      <path class="s" d="M153 414H245" marker-end="url(#arrow)"/>
+
+      <!-- fixed and moving contacts -->
+      <path class="active" d="M352 421h22v112h-22Z"/>
+      <circle cx="363" cy="438" r="7" fill="var(--paper)" stroke="var(--blue)" stroke-width="1.45"/>
+      <path id="contact-leaf" class="s2" d="M205 525H230C263 525 286 506 310 470L340 433">
+        <animate attributeName="d"
+          values="M205 525H230C263 525 286 506 310 470L340 433;M205 525H230C270 525 309 498 341 442L356 438;M205 525H230C263 525 286 506 310 470L340 433"
+          dur="2.5s" begin="2s"
+          keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+          calcMode="spline" repeatCount="indefinite"/>
+      </path>
+      <circle cx="341" cy="433" r="7" fill="var(--paper)" stroke="var(--blue)" stroke-width="1.45">
+        <animate attributeName="cx" values="341;356;341" dur="2.5s" begin="2s" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1" calcMode="spline" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="433;438;433" dur="2.5s" begin="2s" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1" calcMode="spline" repeatCount="indefinite"/>
+      </circle>
+      <text class="micro" x="392" y="414">FIXED CONTACT</text>
+      <text class="micro" x="52" y="552">MOVING CONTACT LEAF</text>
+
+      <!-- PCB and state -->
+      <path class="pale" d="M110 548H468v28H110Z"/>
+      <path class="s" d="M205 525v37m158-29v29"/>
+      <text class="micro" x="475" y="566">PCB / TERMINALS</text>
+      <g id="circuit-state">
+        <circle cx="519" cy="640" r="14" fill="var(--paper)" stroke="var(--blue)" stroke-width="1.5"/>
+        <circle cx="519" cy="640" r="9" fill="var(--blue)" opacity="0">
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;.48;1" dur="2.5s" begin="2s" calcMode="discrete" repeatCount="indefinite"/>
+        </circle>
+        <text class="micro" x="390" y="646">CONTACT STATE</text>
+      </g>
+
+      <!-- travel dimension -->
+      <path class="s" d="M86 237v30" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <text class="micro" x="15" y="257">KEY TRAVEL</text>
+    </g>
+  </svg>
+  <div class="controls">
+    <button id="restart" type="button">RESTART</button>
+    <button id="toggle" type="button">PAUSE</button>
+    <label for="time">TIME</label>
+    <input id="time" type="range" min="0" max="4.5" value="0" step="0.01" />
+    <span class="readout" id="readout">0.00s</span>
+    <span>REST 2.0s · LOOP 2.5s · TRAVEL 30</span>
+  </div>
+</div>
+<script>
+(() => {
+  const svg = document.querySelector('#scene');
+  const restart = document.querySelector('#restart');
+  const toggle = document.querySelector('#toggle');
+  const slider = document.querySelector('#time');
+  const readout = document.querySelector('#readout');
+  let paused = false;
+  let raf = 0;
+
+  function update(){
+    const t = svg.getCurrentTime();
+    if (!slider.matches(':active')) slider.value = Math.min(4.5, t % 4.5).toFixed(2);
+    readout.textContent = `${t.toFixed(2)}s`;
+    raf = requestAnimationFrame(update);
+  }
+
+  restart.addEventListener('click', () => {
+    svg.setCurrentTime(0);
+    svg.unpauseAnimations();
+    paused = false;
+    toggle.textContent = 'PAUSE';
+  });
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    paused ? svg.pauseAnimations() : svg.unpauseAnimations();
+    toggle.textContent = paused ? 'PLAY' : 'PAUSE';
+  });
+
+  slider.addEventListener('input', () => {
+    svg.pauseAnimations();
+    paused = true;
+    toggle.textContent = 'PLAY';
+    svg.setCurrentTime(Number(slider.value));
+    readout.textContent = `${Number(slider.value).toFixed(2)}s`;
+  });
+
+  window.TechnicalMotion = {
+    setTime(t){ svg.pauseAnimations(); paused = true; toggle.textContent = 'PLAY'; svg.setCurrentTime(t); },
+    pause(){ svg.pauseAnimations(); paused = true; toggle.textContent = 'PLAY'; },
+    play(){ svg.unpauseAnimations(); paused = false; toggle.textContent = 'PAUSE'; },
+    restart(){ restart.click(); },
+    snapshot(state='rest'){
+      const map = {rest:0, contact:2.65, actuation:3.05, bottom:3.25, return:3.8};
+      this.setTime(map[state] ?? 0);
+    }
+  };
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    svg.pauseAnimations();
+    svg.setCurrentTime(0);
+    paused = true;
+    toggle.textContent = 'PLAY';
+  }
+  raf = requestAnimationFrame(update);
+  window.__TECHNICAL_MOTION_READY__ = true;
+})();
+</script>
+</body>
+</html>

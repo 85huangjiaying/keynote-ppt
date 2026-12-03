@@ -1,0 +1,1926 @@
+{
+  "version": "5.2",
+  "overallPass": true,
+  "static": {
+    "checks": {
+      "tenExamples": true,
+      "galleryLinks": true,
+      "allFilesStaticPass": true,
+      "noPythonCacheInPackage": true
+    },
+    "files": {
+      "01-capacitive-touch": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "e306a848c95ccd426f3dd7cf463108d99fe8efeef1c99f46777ea001a8a51b71"
+      },
+      "02-gaussian-blur": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "c1064e57a2e919274c932be0ffd04777d2203588bb71bf2d63b3a2793d7bf469"
+      },
+      "03-cubic-bezier": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "6beee03ed00dd1671757a460c55a016ff791a28e52f9aefe9af0a9a63f84f6c2"
+      },
+      "04-rasterization": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "25ff6bc0f28f7e0134ddb591de03fcd5d3373844d6cec2ffe4ab7eb42568764b"
+      },
+      "05-crt-electron-beam": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "a4f688a1e03e48a83e4cc73e07ac058b935492944d26921259fccae2f5379261"
+      },
+      "06-hard-disk-drive": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "750235907b82a71c2060eacfeabb93d7aca0d93b459805452b93cf6bfd4a1927"
+      },
+      "07-tn-lcd": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "3afad9b0d1756bdb1c699f9dea1073ec3d42ff59a5acb98e500c42c0171e2bc4"
+      },
+      "08-rolling-shutter": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "16666056861b37bbb95272f71f04ea9283c7500140401e98390d4571dd17338f"
+      },
+      "09-dynamic-speaker": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "f2abc28deebc9c704882db1be15e767236d8b8fd0feed742f046089655cfc424"
+      },
+      "10-iris-aperture": {
+        "checks": {
+          "duplicateAttributes": true,
+          "duplicateIds": true,
+          "portablePaths": true,
+          "svgRole": true,
+          "svgTitle": true,
+          "svgDescription": true,
+          "controlsAccessible": true,
+          "runtimeAPI": true
+        },
+        "duplicates": [],
+        "repeatedIds": [],
+        "absolutePaths": [],
+        "sha256": "710140a917743768aeca5c4003d247fcfd42f0a7a1a20ac320d2fb3a02b328bf"
+      }
+    },
+    "pythonCache": []
+  },
+  "examples": [
+    {
+      "slug": "01-capacitive-touch",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 4.8,
+        "elapsed": 0.3783999999994412,
+        "advance": 0.0625,
+        "expectedAdvance": 0.07883333333321692,
+        "resumeExpected": 0.03891666666662786,
+        "playTwiceExpected": 0.018791666666705474,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "restGap": 18,
+        "contactGap": 0,
+        "exactContact": true,
+        "restSignalRecovered": true,
+        "fieldConnectsElectrodes": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.8
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.8
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/01-capacitive-touch-0.00.png",
+        "qa-v5.2/01-capacitive-touch-0.50.png",
+        "qa-v5.2/01-capacitive-touch-1.00.png"
+      ]
+    },
+    {
+      "slug": "02-gaussian-blur",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 5,
+        "elapsed": 0.3105,
+        "advance": 0.07666000000000006,
+        "expectedAdvance": 0.0621,
+        "resumeExpected": 0.0337,
+        "playTwiceExpected": 0.0344,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "kernel": {
+          "x": 144,
+          "y": 72,
+          "w": 178,
+          "h": 178
+        },
+        "output": {
+          "x": 216,
+          "y": 144
+        },
+        "fiveCellSpan": true,
+        "aligned": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/02-gaussian-blur-0.00.png",
+        "qa-v5.2/02-gaussian-blur-0.50.png",
+        "qa-v5.2/02-gaussian-blur-1.00.png"
+      ]
+    },
+    {
+      "slug": "03-cubic-bezier",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 6,
+        "elapsed": 0.3813999999994412,
+        "advance": 0.06941666666666668,
+        "expectedAdvance": 0.06356666666657353,
+        "resumeExpected": 0.03125,
+        "playTwiceExpected": 0.015166666666666667,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "secondLevelLine": [
+          323.74999999999994,
+          195,
+          642.5,
+          183.75
+        ],
+        "matchesDE": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 6
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 6
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/03-cubic-bezier-0.00.png",
+        "qa-v5.2/03-cubic-bezier-0.25.png",
+        "qa-v5.2/03-cubic-bezier-0.50.png"
+      ]
+    },
+    {
+      "slug": "04-rasterization",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 5.6,
+        "elapsed": 0.3697999999998137,
+        "advance": 0.056535714285714356,
+        "expectedAdvance": 0.06603571428568103,
+        "resumeExpected": 0.03305357142867121,
+        "playTwiceExpected": 0.01612499999996674,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "partialPixels": 11,
+        "hasPartialCoverage": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5.6
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5.6
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/04-rasterization-0.00.png",
+        "qa-v5.2/04-rasterization-0.50.png",
+        "qa-v5.2/04-rasterization-1.00.png"
+      ]
+    },
+    {
+      "slug": "05-crt-electron-beam",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 4.5,
+        "elapsed": 0.39029999999981374,
+        "advance": 0.08888888888888885,
+        "expectedAdvance": 0.08673333333329195,
+        "resumeExpected": 0.039733333333291945,
+        "playTwiceExpected": 0.02124444444436166,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "path": "M260 325 L390 325 Q390 325 488 344.0482573726542 L812 470",
+        "piecewiseTrajectory": true,
+        "tangentConsistency": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.5
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.5
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/05-crt-electron-beam-0.00.png",
+        "qa-v5.2/05-crt-electron-beam-0.25.png",
+        "qa-v5.2/05-crt-electron-beam-0.50.png",
+        "qa-v5.2/05-crt-electron-beam-0.75.png",
+        "qa-v5.2/05-crt-electron-beam-1.00.png"
+      ]
+    },
+    {
+      "slug": "06-hard-disk-drive",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 5.2,
+        "elapsed": 0.3885,
+        "advance": 0.05767307692307683,
+        "expectedAdvance": 0.07471153846153847,
+        "resumeExpected": 0.03271153846164592,
+        "playTwiceExpected": 0.01803846153842572,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "phases": {
+          "rest": "REST",
+          "seek": "SEEK TO TARGET TRACK",
+          "wait": "ON TRACK / WAIT FOR ROTATION",
+          "read": "SECTOR UNDER HEAD / READ",
+          "return": "RETURN TO REST",
+          "rest2": "REST"
+        },
+        "readAligned": true,
+        "returnsToRest": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5.2
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5.2
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/06-hard-disk-drive-0.00.png",
+        "qa-v5.2/06-hard-disk-drive-0.20.png",
+        "qa-v5.2/06-hard-disk-drive-0.55.png",
+        "qa-v5.2/06-hard-disk-drive-0.80.png",
+        "qa-v5.2/06-hard-disk-drive-1.00.png"
+      ]
+    },
+    {
+      "slug": "07-tn-lcd",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 5,
+        "elapsed": 0.3827000000001863,
+        "advance": 0.09997999999999993,
+        "expectedAdvance": 0.07654000000003726,
+        "resumeExpected": 0.03988000000007451,
+        "playTwiceExpected": 0.01801999999992549,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "label": "NORMALIZED DRIVE = 1.00",
+        "normalizedNotAbsoluteVoltage": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/07-tn-lcd-0.00.png",
+        "qa-v5.2/07-tn-lcd-0.50.png",
+        "qa-v5.2/07-tn-lcd-1.00.png"
+      ]
+    },
+    {
+      "slug": "08-rolling-shutter",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 4.6,
+        "elapsed": 0.3122999999998137,
+        "advance": 0.0797173913043478,
+        "expectedAdvance": 0.06789130434778559,
+        "resumeExpected": 0.043913043478260874,
+        "playTwiceExpected": 0.01958695652186061,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "revealHeight": 195,
+        "sceneAndCaptureSynchronized": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.6
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.6
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/08-rolling-shutter-0.00.png",
+        "qa-v5.2/08-rolling-shutter-0.50.png",
+        "qa-v5.2/08-rolling-shutter-1.00.png"
+      ]
+    },
+    {
+      "slug": "09-dynamic-speaker",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 4.4,
+        "elapsed": 0.30840000000037254,
+        "advance": 0.07195454545454555,
+        "expectedAdvance": 0.07009090909099376,
+        "resumeExpected": 0.03797727272739972,
+        "playTwiceExpected": 0.019681818181733514,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "fixedBasket": true,
+        "positiveArrow": true,
+        "negativeArrow": true,
+        "surroundTracksCone": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.4
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 4.4
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/09-dynamic-speaker-0.00.png",
+        "qa-v5.2/09-dynamic-speaker-0.25.png",
+        "qa-v5.2/09-dynamic-speaker-0.75.png",
+        "qa-v5.2/09-dynamic-speaker-1.00.png"
+      ]
+    },
+    {
+      "slug": "10-iris-aperture",
+      "checks": {
+        "qaAllProgress": true,
+        "runtime": true,
+        "exactLoopClosure": true,
+        "responsive": true,
+        "reducedMotion": true,
+        "noConsoleErrors": true,
+        "noPageErrors": true,
+        "offline": true,
+        "mechanism": true,
+        "visualContent": true
+      },
+      "runtime": {
+        "duration": 5.4,
+        "elapsed": 0.3087999999998137,
+        "advance": 0.05555555555555555,
+        "expectedAdvance": 0.057185185185150686,
+        "resumeExpected": 0.031018518518518518,
+        "playTwiceExpected": 0.01612962962973311,
+        "timing": true,
+        "pauseStopsRAF": true,
+        "invalidInputClamped": true,
+        "resumeContinuous": true,
+        "playTwiceContinuous": true,
+        "sliderDrivesState": true,
+        "invalidValues": {
+          "nan": 0,
+          "negative": 0,
+          "over": 1
+        }
+      },
+      "qaSamples": [
+        {
+          "p": 0.0,
+          "failed": []
+        },
+        {
+          "p": 0.05,
+          "failed": []
+        },
+        {
+          "p": 0.1,
+          "failed": []
+        },
+        {
+          "p": 0.15,
+          "failed": []
+        },
+        {
+          "p": 0.2,
+          "failed": []
+        },
+        {
+          "p": 0.25,
+          "failed": []
+        },
+        {
+          "p": 0.3,
+          "failed": []
+        },
+        {
+          "p": 0.35,
+          "failed": []
+        },
+        {
+          "p": 0.4,
+          "failed": []
+        },
+        {
+          "p": 0.45,
+          "failed": []
+        },
+        {
+          "p": 0.5,
+          "failed": []
+        },
+        {
+          "p": 0.55,
+          "failed": []
+        },
+        {
+          "p": 0.6,
+          "failed": []
+        },
+        {
+          "p": 0.65,
+          "failed": []
+        },
+        {
+          "p": 0.7,
+          "failed": []
+        },
+        {
+          "p": 0.75,
+          "failed": []
+        },
+        {
+          "p": 0.8,
+          "failed": []
+        },
+        {
+          "p": 0.85,
+          "failed": []
+        },
+        {
+          "p": 0.9,
+          "failed": []
+        },
+        {
+          "p": 0.95,
+          "failed": []
+        },
+        {
+          "p": 1.0,
+          "failed": []
+        }
+      ],
+      "closure": {
+        "visualMae": 0.0,
+        "semanticDiffs": 0,
+        "visibleContent": true
+      },
+      "mechanism": {
+        "rigidPaths": true,
+        "bladeTransformsMove": true,
+        "declaredEquivalentPupil": true
+      },
+      "responsive": {
+        "320": true,
+        "390": true,
+        "768": true,
+        "1440": true
+      },
+      "reducedMotion": {
+        "pass": true,
+        "progress": 0.5,
+        "debug0": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5.4
+        },
+        "debug1": {
+          "rafActive": false,
+          "renderCount": 1,
+          "manual": true,
+          "paused": true,
+          "durationSeconds": 5.4
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "network": [],
+      "criticalScreenshots": [
+        "qa-v5.2/10-iris-aperture-0.00.png",
+        "qa-v5.2/10-iris-aperture-0.50.png",
+        "qa-v5.2/10-iris-aperture-1.00.png"
+      ]
+    }
+  ],
+  "wallClockAudit": {
+    "01-capacitive-touch": {
+      "duration": 4.8,
+      "elapsedMs": 713.3999999994412,
+      "actualAdvance": 0.14929166666666654,
+      "expectedAdvance": 0.1486249999998836,
+      "absoluteError": 0.0006666666667829446,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "02-gaussian-blur": {
+      "duration": 5,
+      "elapsedMs": 711.7000000001863,
+      "actualAdvance": 0.1433199999999999,
+      "expectedAdvance": 0.14234000000003727,
+      "absoluteError": 0.0009799999999626219,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "03-cubic-bezier": {
+      "duration": 6,
+      "elapsedMs": 717.4000000003725,
+      "actualAdvance": 0.11943333333333325,
+      "expectedAdvance": 0.11956666666672876,
+      "absoluteError": 0.00013333333339550502,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "04-rasterization": {
+      "duration": 5.6,
+      "elapsedMs": 716.8000000007451,
+      "actualAdvance": 0.12796428571428578,
+      "expectedAdvance": 0.12800000000013306,
+      "absoluteError": 3.5714285847282534e-05,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "05-crt-electron-beam": {
+      "duration": 4.5,
+      "elapsedMs": 719.7000000001863,
+      "actualAdvance": 0.1592666666666666,
+      "expectedAdvance": 0.15993333333337473,
+      "absoluteError": 0.0006666666667081156,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "06-hard-disk-drive": {
+      "duration": 5.2,
+      "elapsedMs": 725.5999999996275,
+      "actualAdvance": 0.14101923076923062,
+      "expectedAdvance": 0.1395384615383899,
+      "absoluteError": 0.0014807692308407283,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "07-tn-lcd": {
+      "duration": 5,
+      "elapsedMs": 713.5999999996275,
+      "actualAdvance": 0.1433199999999999,
+      "expectedAdvance": 0.1427199999999255,
+      "absoluteError": 0.0006000000000744021,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "08-rolling-shutter": {
+      "duration": 4.6,
+      "elapsedMs": 722.2999999998137,
+      "actualAdvance": 0.1594347826086956,
+      "expectedAdvance": 0.1570217391303943,
+      "absoluteError": 0.002413043478301291,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "09-dynamic-speaker": {
+      "duration": 4.4,
+      "elapsedMs": 729.5999999996275,
+      "actualAdvance": 0.16665909090909092,
+      "expectedAdvance": 0.16581818181809713,
+      "absoluteError": 0.0008409090909937966,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    },
+    "10-iris-aperture": {
+      "duration": 5.4,
+      "elapsedMs": 712.8999999994412,
+      "actualAdvance": 0.13270370370370377,
+      "expectedAdvance": 0.13201851851841503,
+      "absoluteError": 0.0006851851852887336,
+      "timingPass": true,
+      "pauseStopsRAF": true
+    }
+  },
+  "cleanRebuild": {
+    "buildReturnCode": 0,
+    "buildStdout": "built 10 examples at /tmp/blueprint-v52-v1y4b1qv/package/examples-v5\napplied V5.1 audit fixes\napplied V5.2 adversarial-review fixes\n",
+    "buildStderr": "",
+    "tenGenerated": true,
+    "hashesMatchWorkingTree": true,
+    "upgrade1ReturnCode": 0,
+    "upgrade2ReturnCode": 0,
+    "idempotent": true
+  },
+  "contactSheet": "qa-v5.2/adversarial-contact-sheet.png",
+  "generatedAt": "2026-07-15T15:17:10Z"
+}

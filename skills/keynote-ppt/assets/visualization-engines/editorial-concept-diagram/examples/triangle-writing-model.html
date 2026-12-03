@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Writing as a Three-Way Relationship</title>
+  <style>
+    :root {
+      --paper: #fbfbfa;
+      --ink: #202024;
+      --muted: #96969c;
+      --structure: #b6b6ba;
+      --pink: #f0d0df;
+      --blue: #cde1f9;
+      --coral: #ebc3be;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+    }
+
+    .frame {
+      width: min(100vw, 1200px);
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+    }
+
+    .structure {
+      fill: none;
+      stroke: var(--structure);
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .rail {
+      opacity: .94;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,.04));
+    }
+
+    .relation-line {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .endpoint { fill: var(--ink); }
+
+    .role {
+      fill: var(--muted);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .label {
+      fill: var(--ink);
+      font-size: 18px;
+      font-weight: 450;
+      letter-spacing: .075em;
+    }
+
+    .quote {
+      fill: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: .065em;
+    }
+
+    .caption {
+      fill: var(--ink);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: .075em;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <svg viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+      <title id="title">Writing as a three-way relationship</title>
+      <desc id="desc">A triangle links author, content, and audience through art, communication, and technical writing.</desc>
+
+      <!-- Central structural triangle -->
+      <path class="structure" d="M 600 151 L 435 438 L 765 438 Z" />
+
+      <!-- Left pastel rail -->
+      <g transform="rotate(-59.5 492 294)">
+        <rect class="rail" x="376" y="278" width="232" height="32" rx="10" fill="var(--pink)" />
+        <line class="relation-line" x1="393" y1="295" x2="591" y2="295" />
+        <circle class="endpoint" cx="393" cy="295" r="3.2" />
+        <path class="endpoint" d="M 588 291.5 L 594.5 295 L 588 298.5 Z" />
+        <text class="label" x="492" y="273" text-anchor="middle">Art</text>
+      </g>
+
+      <!-- Right pastel rail -->
+      <g transform="rotate(59.5 708 294)">
+        <rect class="rail" x="592" y="278" width="232" height="32" rx="10" fill="var(--blue)" />
+        <line class="relation-line" x1="609" y1="295" x2="807" y2="295" />
+        <circle class="endpoint" cx="609" cy="295" r="3.2" />
+        <path class="endpoint" d="M 804 291.5 L 810.5 295 L 804 298.5 Z" />
+        <text class="label" x="708" y="273" text-anchor="middle">Communication</text>
+      </g>
+
+      <!-- Bottom pastel rail -->
+      <g transform="rotate(.35 600 466)">
+        <rect class="rail" x="434" y="450" width="332" height="34" rx="10" fill="var(--coral)" />
+        <line class="relation-line" x1="452" y1="467" x2="747" y2="467" />
+        <circle class="endpoint" cx="452" cy="467" r="3.2" />
+        <path class="endpoint" d="M 744 463.5 L 750.5 467 L 744 470.5 Z" />
+        <text class="label" x="600" y="472" text-anchor="middle">Technical Writing</text>
+      </g>
+
+      <!-- Role labels -->
+      <text class="role" x="600" y="105" text-anchor="middle">Author</text>
+      <text class="role" x="356" y="454" text-anchor="end">Content</text>
+      <text class="role" x="844" y="454">Audience</text>
+
+      <!-- Intent quotes -->
+      <text class="quote" x="130" y="293">“I want to say something.”</text>
+      <text class="quote" x="835" y="293">“I want you to understand me.”</text>
+      <text class="caption" x="600" y="554" text-anchor="middle">“This is how something works.”</text>
+    </svg>
+  </main>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>发布会 Keynote 模板库</title>
+  <!--
+    22 页原型模板，每页对应 references/launch-template-geometry.md 的一节。
+    用法：复制需要的 <section>，替换 data-prop-id 内容；不改坐标和令牌。
+    所有数字、名单、品牌都是示例。交付前替换为有出处的实测值，图片占位 .ph 换成登记过的真实图片。
+  -->
+  <link rel="stylesheet" href="launch-tokens.css" />
+  <link rel="stylesheet" href="launch-archetypes.css" />
+</head>
+<body>
+  <main
+    class="deck"
+    data-output-mode="C"
+    data-delivery-stage="internal-preview"
+    data-density="speaker-led"
+    data-timing-plan="not-applicable"
+    data-panel-policy="strict"
+    data-creative-contract="declared"
+    data-semantic-visualization-contract="declared"
+    data-microcopy-policy="meaning-required"
+    data-hero-asset-mode="data-hero"
+    data-signature-visual="asymmetric-stage-number"
+    data-rhythm-plan="reveal-duel-plan-proof-growth-lineage-demo-standing-recap" data-master-exception="模板库按舞台、UI、品牌、叙事、总结五类母版组织，实际演示只取其中 1–3 类"
+    data-type-system="launch-keynote"
+    data-canvas-width="1920"
+    data-canvas-height="1080"
+    data-aspect-ratio="16:9"
+    data-font-policy="bundled-ofl"
+    data-font-manifest="../fonts"
+    data-required-fonts="Launch Inter|Launch Noto SC|Launch Barlow Condensed"
+    data-asset-manifest="../asset-manifest.json"
+  >
+
+    <!-- A00 hero-number｜图 12 上半：数字中心 34%H，竖向金属渐变（顶亮底暗） -->
+    <section class="slide s-hero" data-slide="A00" data-layout="hero-number" data-master="launch-stage" data-focus="data" data-rhythm-beat="reveal" aria-label="单页巨型数字">
+      <p class="hero-value num grad-text" data-prop-id="hero.value" data-enter="blur">5<small>分钟</small></p>
+      <p class="hero-caption" data-prop-id="hero.caption" data-enter>有无限的可能和魅力</p>
+      <p class="legal" data-role="microcopy" data-purpose="legal">示例数据，交付前替换为有出处的实测值。</p>
+    </section>
+
+    <!-- A01 duel｜图 01：左我右敌，7 种不对称；不写“领先” -->
+    <section class="slide s-duel" data-slide="A01" data-layout="duel" data-master="launch-stage" data-focus="data" data-rhythm-beat="duel" aria-label="我方与竞品的对比卡">
+      <p class="brand" data-role="microcopy" data-purpose="object-label" data-prop-id="duel.brand">品牌</p>
+      <p class="condition" data-role="microcopy" data-purpose="data-label" data-prop-id="duel.condition">《原神》60FPS + 极致画质 + 1 小时</p>
+      <h2 class="grad-text" data-prop-id="duel.title">高帧只是基操<br />控温更胜一筹</h2>
+      <div class="event" data-prop-id="duel.event"><b>挑战同代最强芯片</b><span>新品 X1　5 月 9 日 14:00</span></div>
+      <div class="pair">
+        <div class="side ours" data-role="panel" data-enter>
+          <h3 data-prop-id="duel.ours.name">新品 X1</h3>
+          <div class="metric"><p class="num grad-text">59.85</p><p data-role="microcopy" data-purpose="data-label">平均帧率</p></div>
+          <div class="metric"><p class="num grad-text">42.5</p><p data-role="microcopy" data-purpose="data-label">最高温度 °C</p></div>
+        </div>
+        <div class="side theirs" data-role="panel">
+          <h3 data-prop-id="duel.theirs.name">友商同芯片机型</h3>
+          <div class="metric"><p class="num">58.97</p><p data-role="microcopy" data-purpose="data-label">平均帧率</p></div>
+          <div class="metric"><p class="num">44.6</p><p data-role="microcopy" data-purpose="data-label">最高温度 °C</p></div>
+        </div>
+      </div>
+      <p class="legal" data-role="microcopy" data-purpose="legal">*示例数据。正式版写明测试机构、日期、环境温度与样机版本。</p>
+    </section>
+
+    <!-- A02 roadmap｜图 02：节点等距 417px，标题每级抬升 158px；刻度轨道两端渐隐 -->
+    <section class="slide s-roadmap" data-slide="A02" data-layout="stair-roadmap" data-master="launch-stage" data-focus="timeline" data-rhythm-beat="plan" aria-label="阶梯路线图">
+      <div class="ticks fade-x" data-role="semantic-line" data-purpose="scale" data-meaning="时间轴刻度，每格代表一个工作日"></div>
+      <div class="stem" style="left:346px;top:685px;height:183px" data-role="semantic-line" data-purpose="relation" data-meaning="阶段一挂在第 1 个迭代上"></div>
+      <div class="stem" style="left:763px;top:534px;height:334px" data-role="semantic-line" data-purpose="relation" data-meaning="阶段二挂在第 2–3 个迭代上"></div>
+      <div class="stem" style="left:1180px;top:369px;height:499px" data-role="semantic-line" data-purpose="relation" data-meaning="阶段三挂在第 4–7 个迭代上"></div>
+      <div class="stem" style="left:1597px;top:216px;height:652px" data-role="semantic-line" data-purpose="relation" data-meaning="阶段四挂在第 8 个迭代上"></div>
+      <i class="node" style="left:346px;top:685px" data-role="geometric-mark" data-meaning="阶段一的完成点"></i>
+      <i class="node" style="left:763px;top:534px" data-role="geometric-mark" data-meaning="阶段二的完成点"></i>
+      <i class="node" style="left:1180px;top:369px" data-role="geometric-mark" data-meaning="阶段三的完成点"></i>
+      <i class="node" style="left:1597px;top:216px" data-role="geometric-mark" data-meaning="阶段四的完成点"></i>
+      <div class="stage" style="left:346px;top:567px" data-prop-id="road.s1"><h3>用户调研</h3><p data-role="microcopy" data-purpose="taxonomy">发现问题</p></div>
+      <div class="stage" style="left:763px;top:414px" data-prop-id="road.s2"><h3>需求定义</h3><p data-role="microcopy" data-purpose="taxonomy">确定方向</p></div>
+      <div class="stage" style="left:1180px;top:249px" data-prop-id="road.s3"><h3>界面设计</h3><p data-role="microcopy" data-purpose="taxonomy">进入开发</p></div>
+      <div class="stage" style="left:1597px;top:97px" data-prop-id="road.s4"><h3>原型验证</h3><p data-role="microcopy" data-purpose="taxonomy">交付上线</p></div>
+      <div class="sprint-tag" style="left:346px"><span data-role="microcopy" data-purpose="data-label">1 个迭代</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></i></div>
+      <div class="sprint-tag" style="left:763px"><span data-role="microcopy" data-purpose="data-label">2 个迭代</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg></i></div>
+      <div class="sprint-tag" style="left:1180px"><span data-role="microcopy" data-purpose="data-label">4 个迭代</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/></svg></i></div>
+      <div class="sprint-tag" style="left:1597px"><span data-role="microcopy" data-purpose="data-label">1 个迭代</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M6 4h12v16H6z"/><path d="M9 16h6"/></svg></i></div>
+    </section>
+
+    <!-- A03 occlude｜图 03：底层巨型数字、中层毛玻璃面积、顶层节点；先读句子再看数字 -->
+    <section class="slide s-occlude" data-slide="A03" data-layout="occluded-number" data-master="launch-stage" data-focus="data" data-rhythm-beat="proof" aria-label="被曲线遮挡的巨型数字">
+      <p class="lead" data-prop-id="occlude.lead">换上新的工作流，<br />团队产能提升 78%</p>
+      <p class="mega num grad-text" data-prop-id="occlude.value">78%</p>
+      <div class="area" aria-hidden="true"></div>
+      <svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M0,820 C80,770 150,710 215,676 C330,615 420,530 526,529 C680,528 800,640 935,658 C1070,676 1170,735 1284,727 C1450,715 1650,560 1795,529 C1850,515 1890,450 1920,410" fill="none" stroke="var(--data-ocean-line)" stroke-width="3"/></svg>
+      <div class="drop" style="left:215px;top:676px" data-role="semantic-line" data-purpose="measurement" data-meaning="第 1 周产出量"></div>
+      <div class="drop" style="left:526px;top:529px" data-role="semantic-line" data-purpose="measurement" data-meaning="第 2 周产出量"></div>
+      <div class="drop" style="left:935px;top:658px" data-role="semantic-line" data-purpose="measurement" data-meaning="第 3 周产出量"></div>
+      <div class="drop" style="left:1284px;top:727px" data-role="semantic-line" data-purpose="measurement" data-meaning="第 4 周产出量"></div>
+      <div class="drop" style="left:1795px;top:529px" data-role="semantic-line" data-purpose="measurement" data-meaning="第 5 周产出量"></div>
+      <i class="node" style="left:215px;top:676px" data-role="geometric-mark" data-meaning="数据点：第 1 周"></i>
+      <i class="node" style="left:526px;top:529px" data-role="geometric-mark" data-meaning="数据点：第 2 周"></i>
+      <i class="node" style="left:935px;top:658px" data-role="geometric-mark" data-meaning="数据点：第 3 周"></i>
+      <i class="node" style="left:1284px;top:727px" data-role="geometric-mark" data-meaning="数据点：第 4 周"></i>
+      <i class="node" style="left:1795px;top:529px" data-role="geometric-mark" data-meaning="数据点：第 5 周"></i>
+    </section>
+
+    <!-- A04 recency｜图 04：终点 68%W，越新越大越亮；面积左亮右暗 -->
+    <section class="slide s-recency" data-slide="A04" data-layout="recency-curve" data-master="launch-stage" data-focus="chart" data-rhythm-beat="growth" aria-label="越新越亮的增长曲线">
+      <p class="corner" data-prop-id="recency.metric">日活</p>
+      <svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <linearGradient id="limeArea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1292" y2="0">
+            <stop offset="0" stop-color="var(--data-lime)"/><stop offset=".38" stop-color="var(--data-lime-mid)"/><stop offset=".72" stop-color="var(--data-lime-dark)"/><stop offset=".94" stop-color="#000"/>
+          </linearGradient>
+          <radialGradient id="endGlow"><stop offset="0" stop-color="#f5f5f7" stop-opacity=".6"/><stop offset="1" stop-color="#f5f5f7" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M0,1050 C300,1000 560,930 710,853 C860,775 960,700 1037,600 C1150,470 1250,330 1292,187 L1292,1080 L0,1080 Z" fill="url(#limeArea)"/>
+        <path d="M0,1050 C300,1000 560,930 710,853 C860,775 960,700 1037,600 C1150,470 1250,330 1292,187" fill="none" stroke="var(--data-lime)" stroke-width="6"/>
+        <line x1="710" y1="866" x2="710" y2="900" stroke="#6b7154" stroke-width="2" stroke-dasharray="4 6"/>
+        <line x1="1037" y1="615" x2="1037" y2="900" stroke="#6b7154" stroke-width="2" stroke-dasharray="4 6"/>
+        <line x1="1292" y1="205" x2="1292" y2="900" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="1292" cy="187" r="60" fill="url(#endGlow)"/>
+        <circle cx="710" cy="853" r="6" fill="#d8d8d8"/>
+        <circle cx="1037" cy="600" r="9" fill="#ececec"/>
+        <circle cx="1292" cy="187" r="13" fill="#f5f5f7"/>
+      </svg>
+      <p class="vlabel old" style="left:710px;top:828px" data-prop-id="recency.v1">60万</p>
+      <p class="vlabel mid" style="left:1037px;top:575px" data-prop-id="recency.v2">70万</p>
+      <p class="vlabel new" style="left:1330px;top:187px" data-prop-id="recency.v3">80万</p>
+      <p class="date" style="left:710px" data-role="microcopy" data-purpose="data-label">23.07</p>
+      <p class="date" style="left:1037px" data-role="microcopy" data-purpose="data-label">24.02</p>
+      <p class="date new" style="left:1292px" data-role="microcopy" data-purpose="data-label">24.10</p>
+    </section>
+
+    <!-- A05 stat-groups｜图 05：一组场景一套渐变；% 下方箭头亮度 = 变化方向 -->
+    <section class="slide s-statgroups" data-slide="A05" data-layout="stat-groups" data-master="launch-stage" data-focus="data" data-rhythm-beat="proof-2" aria-label="分场景的渐变数字组">
+      <div class="group g1" style="top:70px">
+        <h2 data-prop-id="stats.g1.title">在高算力设备上<br />比原生内核更快</h2>
+        <div class="row">
+          <div class="stat"><div class="figure"><p class="num grad-text">13.2</p><span class="pct">%</span><i class="arrow" data-role="geometric-mark" data-meaning="延迟降低方向"></i></div><p data-role="microcopy" data-purpose="data-label">关键任务平均调度延迟</p></div>
+          <div class="stat"><div class="figure"><p class="num grad-text">70.3</p><span class="pct">%</span><i class="arrow" data-role="geometric-mark" data-meaning="延迟降低方向"></i></div><p data-role="microcopy" data-purpose="data-label">关键任务调度最大延迟</p></div>
+        </div>
+      </div>
+      <div class="group g2" style="top:480px">
+        <h2 data-prop-id="stats.g2.title">在轻量设备上<br />比行业头部轻量 OS 内核更快</h2>
+        <div class="row">
+          <div class="stat"><div class="figure"><p class="num grad-text">14</p><span class="pct">%</span><i class="arrow" data-role="geometric-mark" data-meaning="延迟降低方向"></i></div><p data-role="microcopy" data-purpose="data-label">中断延迟响应</p></div>
+          <div class="stat"><div class="figure"><p class="num grad-text">17</p><span class="pct">%</span><i class="arrow" data-role="geometric-mark" data-meaning="延迟降低方向"></i></div><p data-role="microcopy" data-purpose="data-label">消息发送延迟</p></div>
+          <div class="stat"><div class="figure"><p class="num grad-text">16</p><span class="pct">%</span><i class="arrow" data-role="geometric-mark" data-meaning="延迟降低方向"></i></div><p data-role="microcopy" data-purpose="data-label">任务切换延迟</p></div>
+        </div>
+      </div>
+      <div class="wordmark" data-prop-id="stats.brand"><b>Brand OS</b><span>品牌操作系统</span></div>
+      <p class="legal" data-role="microcopy" data-purpose="legal">*示例数据。数据来自实验室测试，实际表现因设备与使用环境不同可能有差异。</p>
+    </section>
+
+    <!-- A06 dither｜图 06：暖深灰 UI 底，点阵面积图，三图连排两端出画 -->
+    <section class="slide s-dither" data-slide="A06" data-layout="dither-sparkline" data-master="launch-ui" data-focus="chart" data-rhythm-beat="pulse" aria-label="点阵迷你图">
+      <p class="lead" data-prop-id="dither.lead">…合并请求与评论，覆盖你的整个团队。</p>
+      <div class="metric" style="left:420px"><p data-role="microcopy" data-purpose="data-label">今日已解决</p><div class="value"><p class="num">38</p><span class="delta up" data-role="microcopy" data-purpose="data-label">▲ 12</span></div></div>
+      <div class="metric" style="left:1340px"><p data-role="microcopy" data-purpose="data-label">自动审核 · 24 小时</p><div class="value"><p class="num">126</p><span class="delta down" data-role="microcopy" data-purpose="data-label">▼ 8</span></div></div>
+      <div class="bleed" data-allow-overflow="三张点阵图连排，两端出画表示数据流还在继续"><canvas class="dither" style="left:-200px" width="510" height="180" data-color="--dither-red" data-peak="--dither-red-peak" data-series="40,62,48,70,55,78,52,66,80,58,72,64,86,60,74" aria-label="昨日事件量点阵面积"></canvas>
+      <canvas class="dither" style="left:370px" width="920" height="180" data-color="--dither-blue" data-peak="--dither-blue-peak" data-series="8,10,12,14,18,22,26,30,34,40,46,52,58,62,66,70,74,76,80,84" aria-label="今日已解决数累积点阵面积"></canvas>
+      <canvas class="dither" style="left:1320px" width="780" height="180" data-color="--dither-violet" data-peak="--dither-violet-peak" data-series="44,58,50,66,60,72,64,80,70,62,76,68,58,64" aria-label="自动审核量点阵面积"></canvas></div>
+    </section>
+
+    <!-- A07 benchmark｜图 07：对角构图，起点左下、终值右上；越过基准线是高潮 -->
+    <section class="slide s-benchmark" data-slide="A07" data-layout="benchmark-crossing" data-master="launch-stage" data-focus="chart" data-rhythm-beat="climax" aria-label="越过人类专家基准线">
+      <nav class="nav" data-role="microcopy" data-purpose="navigation"><span>新时代</span><span class="on">能力</span><span>上手体验</span><span>安全</span><span>开发者</span></nav>
+      <p class="n ink-3" style="left:210px;top:244px" data-prop-id="bench.baseline">89.8%</p>
+      <p class="t ink-4" style="left:210px;top:350px;text-decoration:underline" data-role="microcopy" data-purpose="data-label">人类专家（MMLU）</p>
+      <div class="abs" style="left:205px;top:330px;width:1225px;height:2px;background:var(--line-structure)" data-role="semantic-line" data-purpose="measurement" data-meaning="人类专家基准 89.8%"></div>
+      <p class="t" style="right:175px;top:166px;color:var(--data-blue)" data-role="microcopy" data-purpose="object-label">新模型 Ultra</p>
+      <p class="n" style="right:175px;top:206px;color:var(--ui-selected-text)" data-prop-id="bench.final">90.0%</p>
+      <p class="t ink-4" style="right:175px;top:310px;font-size:var(--fs-legal)" data-role="microcopy" data-purpose="source">CoT@32*</p>
+      <svg class="chart" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs><linearGradient id="benchLine" gradientUnits="userSpaceOnUse" x1="653" y1="0" x2="1363" y2="0"><stop offset="0" stop-color="var(--ink-2)"/><stop offset=".75" stop-color="var(--data-steel)"/><stop offset="1" stop-color="var(--data-blue)"/></linearGradient></defs>
+        <polyline points="653,616 668,580 690,575 700,548 735,545 745,510 770,505 790,480 830,470 845,450 890,445 905,420 950,410 985,395 1010,375 1050,365 1080,350 1120,340 1150,345 1180,322 1230,315 1290,302 1363,290" fill="none" stroke="url(#benchLine)" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <p class="n ink-2" style="left:210px;top:625px" data-prop-id="bench.start">86.4%</p>
+      <p class="t ink-3" style="left:210px;top:728px" data-role="microcopy" data-purpose="source">5-shot*（公开报告）<br />上一代最佳（对手模型）</p>
+      <p class="t ink-4" style="left:210px;top:806px;width:520px;font-size:var(--fs-legal)" data-role="microcopy" data-purpose="legal">*上一代最佳模型的评测使用了不同的提示方法。</p>
+      <p class="body" data-prop-id="bench.body">新模型是第一个在 MMLU（大规模多任务语言理解）上超越人类专家的模型。MMLU 是检验知识与解题能力最常用的方法之一。</p>
+      <p class="summary" data-prop-id="bench.summary">在文本与代码等多项基准上，新模型都超过了此前最佳成绩。</p>
+    </section>
+
+    <!-- A08 spec-bars｜图 08：条粗 12px；他者长度 = 1/提速倍数；下方 34% 留空 -->
+    <section class="slide s-specbars" data-slide="A08" data-layout="spec-bars" data-master="launch-stage" data-focus="chart" data-rhythm-beat="lineage" aria-label="与前几代的横条对比">
+      <h2 data-prop-id="bars.title">图像处理</h2>
+      <div class="bars">
+        <div class="bar ours">
+          <div class="bar-head"><p class="bar-name">X3 Pro<span>笔记本 Pro 16 英寸</span></p></div>
+          <div class="track" data-role="semantic-line" data-purpose="measurement" data-meaning="满长代表本代性能基准"><div class="fill" style="--ratio:100%" data-enter="grow"></div></div>
+        </div>
+        <div class="bar">
+          <div class="bar-head"><p class="bar-name">X2 Pro<span>笔记本 Pro 16 英寸</span></p><p class="bar-delta">快 20%</p></div>
+          <div class="track" data-role="semantic-line" data-purpose="measurement" data-meaning="长度为本代的 1/1.2"><div class="fill" style="--ratio:83.3%"></div></div>
+        </div>
+        <div class="bar">
+          <div class="bar-head"><p class="bar-name">X1 Pro<span>笔记本 Pro 16 英寸</span></p><p class="bar-delta">快 40%</p></div>
+          <div class="track" data-role="semantic-line" data-purpose="measurement" data-meaning="长度为本代的 1/1.4"><div class="fill" style="--ratio:71.4%"></div></div>
+        </div>
+      </div>
+      <p class="legal" data-role="microcopy" data-purpose="legal">示例数据。测试项目、软件版本与样机配置写在这里。</p>
+    </section>
+
+    <!-- A09A ui-slider｜图 09 上：真实控件放大 3–4 倍；已选亮、未选暗；相邻控件从两侧出画 -->
+    <section class="slide s-uislider" data-slide="A09A" data-layout="ui-zoom" data-master="launch-ui" data-focus="image" data-rhythm-beat="demo" aria-label="放大的滑块控件">
+      <p class="opt" style="left:520px" data-role="microcopy" data-purpose="navigation">亮度</p>
+      <p class="opt on" style="left:960px" data-role="microcopy" data-purpose="navigation">色调</p>
+      <p class="opt" style="left:1400px" data-role="microcopy" data-purpose="navigation">对比度</p>
+      <div class="bleed" data-allow-overflow="相邻控件从两侧出画，表示可左右切换"><div class="capsule" style="left:-1180px;width:1240px" aria-hidden="true"></div>
+      <div class="capsule" style="left:340px;width:1240px" aria-hidden="true"></div>
+      <div class="capsule" style="left:1860px;width:1240px" aria-hidden="true"></div></div>
+      <p class="value" data-prop-id="slider.value">52</p>
+      <i class="tick on" style="left:600px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:630px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:660px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:690px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:720px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:750px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:780px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:810px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:840px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:870px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick on" style="left:900px;top:480px;height:84px" data-role="geometric-mark" data-meaning="已选范围刻度"></i>
+      <i class="tick off" style="left:960px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:990px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1020px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1050px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1080px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1110px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1140px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1170px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1200px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1230px;top:480px;height:40px" data-role="geometric-mark" data-meaning="未选范围刻度"></i>
+      <i class="tick off" style="left:1260px;top:480px;height:84px" data-role="geometric-mark" data-meaning="取值上限"></i>
+      <div class="pointer" style="left:929px" data-role="semantic-line" data-purpose="measurement" data-meaning="当前取值位置"></div>
+      <svg class="reset" viewBox="0 0 24 24" fill="none" stroke="var(--ink-1)" stroke-width="2" aria-label="重置"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/><circle cx="12" cy="12" r="1.6" fill="var(--ink-1)"/></svg>
+      <div class="done" data-prop-id="slider.action">完成</div>
+    </section>
+
+    <!-- A09B feed｜图 09 下：越新越亮，名词亮动词暗；只有最新一条展开 -->
+    <section class="slide s-feed" data-slide="A09B" data-layout="activity-feed" data-master="launch-ui" data-focus="document" data-rhythm-beat="demo-2" aria-label="越新越亮的协作动态流">
+      <div class="feed">
+        <div class="row" style="--o:.45"><i></i><span><b>张一</b> <em>创建了新检查点</em> <b>色板</b></span><time>9 小时</time></div>
+        <div class="row" style="--o:.52"><i></i><span><b>张一</b> <em>请求反馈</em> <b>色板</b></span><time>8 小时</time></div>
+        <div class="row" style="--o:.58"><i></i><span><b>王二</b> <em>评论了</em> <b>色板</b></span><time>6 小时</time></div>
+        <div class="row" style="--o:.64"><i></i><span><b>张一</b> <em>请求反馈</em> <b>色板</b></span><time>5 小时</time></div>
+        <div class="row" style="--o:.72"><i></i><span><b>王二</b> <em>分享了</em> <b>色板</b> <em>给客户</em></span><time>4 小时</time></div>
+        <div class="row" style="--o:.8"><i></i><span><b>色板</b> <em>状态变为</em> <b>等待审核</b></span><time>3 小时</time></div>
+        <div class="row latest"><i></i><span><b>李三</b> <em>评论了</em> <b>色板</b></span><time>刚刚</time></div>
+        <div class="thread" data-role="semantic-line" data-purpose="relation" data-meaning="评论正文属于最新一条动态"></div>
+        <div class="feed-detail">
+          <p class="crumb" data-role="microcopy" data-purpose="navigation">项目 › 任务 › <strong>色板</strong></p>
+          <p class="msg" data-prop-id="feed.message">想分享一下我对色板的看法：整体很棒，鲜艳的色调让设计活了起来，彼此搭配也很协调，可以按这个方向推进。</p>
+        </div>
+        <div class="actions" data-role="microcopy" data-purpose="action-label"><span class="primary">回复</span><span>标为已读</span></div>
+      </div>
+    </section>
+
+    <!-- A10 capacity｜图 10：数字与容量条同一套颜色；单位换成实物缩略；刻度只在表示容量时出现 -->
+    <section class="slide s-capacity" data-slide="A10" data-layout="capacity-bar" data-master="launch-stage" data-focus="data" data-rhythm-beat="scale" aria-label="容量条与实物缩略">
+      <h2 data-prop-id="cap.title">✦ 模型 1.5 Pro</h2>
+      <dl class="spec" data-role="microcopy" data-purpose="source">
+        <dt>测试</dt><dd>长篇会议逐字稿（示例）</dd>
+        <dt>能力</dt><dd>长上下文理解（实验）</dd>
+        <dt>日期</dt><dd>示例日期</dd>
+        <dt>形式</dt><dd>连续录制的真实交互</dd>
+      </dl>
+      <p class="big num grad-text" data-prop-id="cap.value">326,914 tokens</p>
+      <p class="denom" data-prop-id="cap.limit">/ 1,000,000 tokens</p>
+      <div class="bar" data-role="semantic-line" data-purpose="measurement" data-meaning="上下文容量，已用 32.7%">
+        <div class="seg doc" style="width:567px" data-role="microcopy" data-purpose="data-label">326,658 tokens</div>
+        <div class="seg img" style="width:10px"></div>
+      </div>
+      <p class="seg-note" style="left:672px" data-role="microcopy" data-purpose="data-label">256 tokens</p>
+      <div class="thumbs" aria-label="402 页文档与 1 张图片的缩略"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="photo"></i></div>
+      <p class="thumb-label" style="left:86px" data-role="microcopy" data-purpose="object-label">402 页</p>
+      <p class="thumb-label" style="left:670px" data-role="microcopy" data-purpose="object-label">1 张图片</p>
+      <div class="ruler" data-role="semantic-line" data-purpose="scale" data-meaning="0 到 100 万 tokens 的线性刻度"></div>
+      <p class="ruler-label" style="left:83px" data-role="microcopy" data-purpose="data-label">0</p>
+      <p class="ruler-label" style="left:257px" data-role="microcopy" data-purpose="data-label">100k</p>
+      <p class="ruler-label" style="left:430px" data-role="microcopy" data-purpose="data-label">200k</p>
+      <p class="ruler-label" style="left:951px" data-role="microcopy" data-purpose="data-label">500k</p>
+      <p class="ruler-label" style="left:1818px" data-role="microcopy" data-purpose="data-label">1M</p>
+    </section>
+
+    <!-- A11 rank｜图 11 第 1 页：左 0–38%W 空白，标题起于 730px；竖线 1171px；名单 1325px -->
+    <section class="slide s-rank" data-slide="A11" data-layout="rank-list" data-master="launch-brand" data-focus="data" data-rhythm-beat="standing" aria-label="排名高亮名单">
+      <h2 data-prop-id="rank.title">全球第六<br />中国第二</h2>
+      <div class="divider" data-role="semantic-line" data-purpose="boundary" data-meaning="分隔结论与排名证据，高度等于标题两行"></div>
+      <ol data-role="hierarchy-list" data-prop-id="rank.items">
+        <li>公司 A</li><li>公司 B 电子</li><li>公司 C</li><li>公司 D 电气</li><li>公司 E 通信</li>
+        <li class="ours">我方品牌<i data-role="semantic-line" data-purpose="relation" data-meaning="指向我方所在名次"></i></li>
+        <li>公司 G 电信</li><li>公司 H</li><li>公司 I 电子</li><li>公司 J 知识产权</li>
+      </ol>
+      <p class="legal" data-role="microcopy" data-purpose="source">示例排名。正式版写明榜单机构、统计口径与年份，名单按真实名次排序。</p>
+    </section>
+
+    <!-- A11b matrix｜图 11 第 2 页：同一母版，只把右侧换成数字矩阵 -->
+    <section class="slide s-matrix" data-slide="A11b" data-layout="number-matrix" data-master="launch-brand" data-focus="matrix" data-rhythm-beat="standing-2" aria-label="左标题加数字矩阵">
+      <h2 data-prop-id="matrix.title">全球领先的<br />专利布局</h2>
+      <div class="divider" data-role="semantic-line" data-purpose="boundary" data-meaning="分隔结论与专利证据"></div>
+      <div class="grid" data-prop-id="matrix.items">
+        <div><p class="num">51000+</p><p data-role="microcopy" data-purpose="data-label">全球专利申请量</p></div>
+        <div><p class="num">11000+</p><p data-role="microcopy" data-purpose="data-label">影像专利申请量</p></div>
+        <div><p class="num">95000+</p><p data-role="microcopy" data-purpose="data-label">全球专利授权量</p></div>
+        <div><p class="num">90%</p><p data-role="microcopy" data-purpose="data-label">发明专利占比</p></div>
+      </div>
+      <p class="legal" data-role="microcopy" data-purpose="source">示例数据。正式版写明统计截止日期与来源。</p>
+    </section>
+
+    <!-- A11c wall｜图 11 第 3 页：三行等高不等宽，数字嵌在一格纯黑里 -->
+    <section class="slide s-wall" data-slide="A11c" data-layout="photo-wall-number" data-master="launch-brand" data-focus="image" data-rhythm-beat="people" aria-label="照片墙嵌数字">
+      <div class="bleed" data-allow-overflow="照片墙两端出画"><div class="wall">
+        <div class="wrow"><div class="ph" data-ph="warm" style="flex:1.3" data-prop-id="wall.p1"></div><div class="ph" style="flex:1.3" data-prop-id="wall.p2"></div><div class="ph" data-ph="sunrise" style="flex:.7" data-prop-id="wall.p3"></div><div class="ph" data-ph="warm" style="flex:1.9" data-prop-id="wall.p4"></div><div class="ph" style="flex:.8" data-prop-id="wall.p5"></div></div>
+        <div class="wrow"><div class="ph" style="flex:1" data-prop-id="wall.p6"></div><div class="ph" data-ph="ember" style="flex:1" data-prop-id="wall.p7"></div><div class="ph" data-ph="warm" style="flex:1.1" data-prop-id="wall.p8"></div><div class="ph" style="flex:1.4" data-prop-id="wall.p9"></div><div class="numcell"><p class="num" data-prop-id="wall.value">6亿+</p><p data-role="microcopy" data-purpose="data-label">全球用户</p></div><div class="ph" data-ph="warm" style="flex:.8" data-prop-id="wall.p10"></div><div class="ph" style="flex:.6" data-prop-id="wall.p11"></div></div>
+        <div class="wrow"><div class="ph" data-ph="ember" style="flex:.9" data-prop-id="wall.p12"></div><div class="ph" data-ph="warm" style="flex:1.2" data-prop-id="wall.p13"></div><div class="ph" style="flex:1" data-prop-id="wall.p14"></div><div class="ph" data-ph="warm" style="flex:1.4" data-prop-id="wall.p15"></div><div class="ph" style="flex:1.1" data-prop-id="wall.p16"></div><div class="ph" data-ph="sunrise" style="flex:.8" data-prop-id="wall.p17"></div></div>
+      </div></div>
+    </section>
+
+    <!-- A11d cobrand｜图 11 第 4–5 页：越重要的合作，标志越小、留白越多（标志组 ≤ 20%W 的 2 倍） -->
+    <section class="slide s-cobrand" data-slide="A11d" data-layout="cobrand" data-master="launch-brand" data-focus="type" data-rhythm-beat="alliance" aria-label="极小联名标志">
+      <div class="marks">
+        <p class="mark" data-prop-id="cobrand.ours">品牌</p>
+        <div class="bar" data-role="semantic-line" data-purpose="relation" data-meaning="双方是对等的合作关系"></div>
+        <div class="partner"><p class="mark" data-prop-id="cobrand.partner">合作方</p><small data-role="microcopy" data-purpose="taxonomy">全球官方合作伙伴</small></div>
+      </div>
+    </section>
+
+    <!-- A11e panorama｜图 11 末页：全景从右铺入，左侧 30% 留黑，联名标志压在画面中央 -->
+    <section class="slide s-panorama" data-slide="A11e" data-layout="panorama-close" data-master="launch-brand" data-focus="image" data-rhythm-beat="close" aria-label="全景收尾页">
+      <div class="photo ph" data-ph="sand" data-prop-id="pano.image"></div>
+      <div class="marks"><p class="mark" data-prop-id="pano.ours">品牌</p><div class="bar" data-role="semantic-line" data-purpose="relation" data-meaning="品牌与赛事联名"></div><p class="mark" data-prop-id="pano.partner">赛事</p></div>
+    </section>
+
+    <!-- A12 floor｜图 12：数字下方是透视内容地板，“4 万部”变成看得见的场景；同模板连用 2 帧 -->
+    <section class="slide s-floor" data-slide="A12" data-layout="content-floor" data-master="launch-stage" data-focus="image" data-rhythm-beat="scale-2" aria-label="数字与透视内容地板">
+      <p class="hero-value num grad-text" data-prop-id="floor.value">42,547<small>部</small></p>
+      <p class="hero-caption" data-prop-id="floor.caption">超短片单元 5 年报名影片总数</p>
+      <div class="floor" data-allow-overflow="透视地板向左右远处延伸出画" aria-label="影片封面铺成的地板，代表报名影片总量"><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+
+    <!-- A13a triad｜图 13 上半：口语开场 → 01/02/03 → 箭头 → 节标题 → 三联照片（顺序即刻度） -->
+    <section class="slide s-triad" data-slide="A13a" data-layout="numbered-triad" data-master="launch-story" data-focus="image" data-rhythm-beat="idea" aria-label="编号三段与三联照片">
+      <p class="opener" data-prop-id="triad.opener">综述一下，<br />为什么是“光”。</p>
+      <div class="cols">
+        <div class="col"><p class="no grad-text">01</p><div><h3>产品目标</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="分隔小标题与说明"></div><p>记录美好生活<br />“美好一点点”</p></div></div>
+        <div class="col"><p class="no grad-text">02</p><div><h3>设计愿景</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="分隔小标题与说明"></div><p>轻松 · 悦 · 美好生活</p></div></div>
+        <div class="col"><p class="no grad-text">03</p><div><h3>用户特征</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="分隔小标题与说明"></div><p>14 亿人群全覆盖</p></div></div>
+      </div>
+      <div class="arrow" data-role="semantic-line" data-purpose="trajectory" data-meaning="从三个目标推导到设计主题"></div>
+      <p class="section" data-prop-id="triad.section">流动的自然光</p>
+      <div class="scale"><span data-role="microcopy" data-purpose="data-label">清晨</span><i data-role="semantic-line" data-purpose="scale" data-meaning="一天中光的色温变化，对应下方三张照片的顺序"></i><span data-role="microcopy" data-purpose="data-label">傍晚</span></div>
+      <div class="trip">
+        <div class="ph" data-ph="sunrise" data-prop-id="triad.img1"><p>润物无声</p></div>
+        <div class="ph" data-ph="ember" data-prop-id="triad.img2"><p>美好</p></div>
+        <div class="ph" data-ph="aurora" data-prop-id="triad.img3"><p>启迪灵感</p></div>
+      </div>
+    </section>
+
+    <!-- A13b keywords｜图 13 下半：只给关键字上色；关键词 2-1-2 梅花阵；口语收尾引出下一环节 -->
+    <section class="slide s-keywords" data-slide="A13b" data-layout="keyword-constellation" data-master="launch-story" data-focus="type" data-rhythm-beat="idea-2" aria-label="关键词梅花阵">
+      <p class="section" data-prop-id="kw.title"><em>光</em>的视觉可视化</p>
+      <div class="kw" style="left:144px;top:290px"><h3 style="color:var(--kw-pink)">光的色彩</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="关键词与子项分隔"></div><p>光的渐变<br />光的折射</p></div>
+      <div class="kw" style="left:1216px;top:290px"><h3>光的形状</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="关键词与子项分隔"></div><p>光的光斑<br />光的光束</p></div>
+      <div class="kw" style="left:680px;top:470px"><h3 style="color:var(--kw-ice)">光的质感</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="关键词与子项分隔"></div><p>光的空间<br />光的投影</p></div>
+      <div class="kw" style="left:144px;top:650px"><h3>光的构成</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="关键词与子项分隔"></div><p>光的留白<br />光的栅格</p></div>
+      <div class="kw" style="left:1216px;top:650px"><h3>光的律动</h3><div class="rule" data-role="semantic-line" data-purpose="boundary" data-meaning="关键词与子项分隔"></div><p>光的流动<br />光的节奏</p></div>
+      <p class="closing" data-prop-id="kw.closing">最后，看看概念视频。</p>
+      <p class="closing-note" data-role="microcopy" data-purpose="source">为了更好地表达理念，我们制作了全新的概念视频，通过对“光”在不同环境下的演绎，尝试理解光的质感与可视化。</p>
+    </section>
+
+    <!-- A14 gantt｜图 14：白 = 当前/完成，深灰 = 未来排期，墨绿渐变 = 关键长周期；不用图例 -->
+    <section class="slide s-gantt" data-slide="A14" data-layout="state-gantt" data-master="launch-ui" data-focus="timeline" data-rhythm-beat="plan-2" aria-label="状态甘特图">
+      <h2 data-prop-id="gantt.title">项目排期</h2>
+      <p class="total" data-role="microcopy" data-purpose="data-label">3.5 个月</p>
+      <p class="date" style="left:104px" data-role="microcopy" data-purpose="data-label">2/15</p>
+      <p class="date" style="left:268px" data-role="microcopy" data-purpose="data-label">2/20</p>
+      <p class="date" style="left:433px" data-role="microcopy" data-purpose="data-label">2/25</p>
+      <p class="now-pill" style="left:576px" data-role="microcopy" data-purpose="required-status">今天</p>
+      <p class="date" style="left:761px" data-role="microcopy" data-purpose="data-label">3/10</p>
+      <p class="date" style="left:926px" data-role="microcopy" data-purpose="data-label">3/20</p>
+      <p class="date" style="left:1090px" data-role="microcopy" data-purpose="data-label">3/30</p>
+      <p class="date" style="left:1254px" data-role="microcopy" data-purpose="data-label">4/15</p>
+      <p class="date" style="left:1418px" data-role="microcopy" data-purpose="data-label">4/20</p>
+      <p class="date" style="left:1583px" data-role="microcopy" data-purpose="data-label">4/30</p>
+      <p class="date" style="left:1747px" data-role="microcopy" data-purpose="data-label">5/10</p>
+      <div class="now-line" style="left:576px" data-role="semantic-line" data-purpose="axis" data-meaning="今天所在的位置"></div>
+      <div class="task done" style="left:102px;width:330px;top:307px">调研<b>4 天</b></div>
+      <div class="task future" style="left:442px;width:729px;top:307px">业务分析<b>25 天</b></div>
+      <div class="task done" style="left:547px;width:461px;top:388px">线框与原型<b>12 天</b></div>
+      <div class="task future" style="left:1018px;width:518px;top:388px">界面设计<b>15 天</b></div>
+      <div class="task active" style="left:1018px;width:806px;top:469px">开发<b>40 天</b></div>
+      <div class="task active hot" style="left:874px;width:259px;top:631px">对齐<b>2 天</b></div>
+      <div class="task done" style="left:682px;width:316px;top:712px">线框测试<b>4 天</b></div>
+      <div class="task future" style="left:1507px;width:317px;top:712px">反馈<b>2 天</b></div>
+      <i class="milestone" style="left:1020px;top:822px" data-role="geometric-mark" data-meaning="开发启动里程碑"></i>
+      <p class="milestone-label" style="left:1090px;top:820px" data-role="microcopy" data-purpose="object-label">开发启动</p>
+    </section>
+
+    <!-- A15 bento｜发布会总结页：中央主视觉 2×2，四周是芯片、续航、影像、AI、价格、配色 -->
+    <section class="slide s-bento" data-slide="A15" data-layout="bento-summary" data-master="launch-summary" data-focus="matrix" data-rhythm-beat="recap" data-panel-exception="Bento 总结页：每格一项已发布规格，格子本身就是信息单元" aria-label="Bento 总结页">
+      <div class="bento">
+        <div class="cell chip" data-role="panel"><small data-role="microcopy" data-purpose="taxonomy">芯片</small><p class="num grad-text" data-prop-id="bento.chip">X9 Pro</p></div>
+        <div class="cell hero-cell" data-role="panel"><div class="ph" data-prop-id="bento.product"></div><h2 data-prop-id="bento.name">Phone X1 Pro</h2><p data-prop-id="bento.tagline">迄今最强的一代</p></div>
+        <div class="cell camera" data-role="panel"><div class="ph" data-ph="aurora" data-prop-id="bento.camera.image"></div><div class="copy"><small data-role="microcopy" data-purpose="taxonomy">主摄</small><p class="num">4800 万</p></div></div>
+        <div class="cell battery" data-role="panel"><small data-role="microcopy" data-purpose="taxonomy">视频播放最长</small><p class="num">39<small>小时</small></p><div class="cell-gauge" data-role="semantic-line" data-purpose="measurement" data-meaning="电量格：续航相对上代提升到 1.2 倍"><i style="--ratio:86%"></i></div></div>
+        <div class="cell" data-role="panel"><small data-role="microcopy" data-purpose="taxonomy">机身</small><h4>钛金属边框<br />更轻 19 克</h4></div>
+        <div class="cell wide" data-role="panel"><h3 class="grad-text" data-prop-id="bento.ai">个人智能</h3><small data-role="microcopy" data-purpose="taxonomy">系统级 AI 助理，今秋推送</small></div>
+        <div class="cell price" data-role="panel"><small data-role="microcopy" data-purpose="taxonomy">起售价</small><p class="num" data-prop-id="bento.price">¥5,999</p></div>
+        <div class="cell colors" data-role="panel"><small data-role="microcopy" data-purpose="taxonomy">四种配色</small><div class="dots"><i style="background:#2b2b2d"></i><i style="background:#d8d4cc"></i><i style="background:#5d6b7c"></i><i style="background:#b7a48a"></i></div></div>
+      </div>
+      <p class="legal" style="bottom:18px" data-role="microcopy" data-purpose="legal">示例规格与价格。正式版以官网公布为准。</p>
+    </section>
+  </main>
+  <script>
+    // A06 点阵面积图：有序抖动（Bayer 4×4），波峰实心、往下逐渐稀疏；白色闪点使用固定种子，渲染结果可复现。
+    (() => {
+      const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      const css = getComputedStyle(document.documentElement);
+      let seed = 7;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      document.querySelectorAll("canvas.dither").forEach((canvas) => {
+        const ctx = canvas.getContext("2d");
+        const series = canvas.dataset.series.split(",").map(Number);
+        const base = css.getPropertyValue(canvas.dataset.color).trim();
+        const peak = css.getPropertyValue(canvas.dataset.peak).trim();
+        const px = 6;
+        const cols = Math.floor(canvas.width / px);
+        const rows = Math.floor(canvas.height / px);
+        for (let c = 0; c < cols; c += 1) {
+          const t = (c / (cols - 1)) * (series.length - 1);
+          const i = Math.floor(t);
+          const v = series[i] + (series[Math.min(i + 1, series.length - 1)] - series[i]) * (t - i);
+          const top = Math.round(rows - (v / 100) * rows);
+          for (let r = top; r < rows; r += 1) {
+            const depth = (r - top) / Math.max(1, rows - top);
+            const density = 1 - depth * 0.92;
+            if (bayer[(r % 4) * 4 + (c % 4)] / 16 >= density) continue;
+            ctx.fillStyle = r - top < 2 ? peak : base;
+            if (rand() < 0.006) ctx.fillStyle = "#f5f5f7";
+            ctx.fillRect(c * px, r * px, px - 1, px - 1);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

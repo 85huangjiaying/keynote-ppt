@@ -1,0 +1,203 @@
+{
+  "project": "example-deck",
+  "page_plan_path": "page-plan.json",
+  "design_spec_path": "design-spec.json",
+  "canvas": [
+    1600,
+    900
+  ],
+  "render_evidence": {
+    "renderer": "render_slides.cjs",
+    "rendered_at": "2026-01-01T00:00:00Z",
+    "deterministic_inputs": true,
+    "contact_sheet_path": "slides/style-overview.png",
+    "contact_sheet_sha256": "replace-with-real-sha256"
+  },
+  "color_contract": {
+    "color_source": "real-material",
+    "neutral_base": "#090B0D",
+    "primary_accent": "#36C6D3",
+    "secondary_accent": "#E1A446",
+    "secondary_accent_role": "warning-only",
+    "high_chroma_area_target": "under-12-percent",
+    "purple_usage": "none",
+    "cyan_usage": "semantic-only",
+    "gradient_meaning": "none",
+    "color_semantics": {
+      "active": "#36C6D3",
+      "warning": "#E1A446",
+      "boundary": "#78838B",
+      "evidence": "#F2F3F4"
+    }
+  },
+  "slides": [
+    {
+      "page": 1,
+      "claim": "本页的一句完整结论",
+      "frame_contract": {
+        "frame_role": "claim",
+        "resolved_state": "本页在静态终态中已经完成的表达",
+        "composition_posture": "asymmetric",
+        "primary_focal": "承担结论的第一视觉对象",
+        "focal_bbox_norm": [
+          0.45,
+          0.1,
+          0.48,
+          0.78
+        ],
+        "scale_roles": {
+          "macro": "主视觉或主命题",
+          "meso": "证据或结构",
+          "micro": "必要标签与来源"
+        },
+        "editable_props": [
+          "title",
+          "evidence",
+          "focal_asset"
+        ],
+        "prop_schema_path": "frame-props.schema.json",
+        "stress_cases": [
+          "title-short",
+          "title-long",
+          "body-max"
+        ],
+        "locked_invariants": [
+          "主锚点",
+          "阅读方向",
+          "图形拓扑"
+        ],
+        "anti_ai_negative": [
+          "decorative-microcopy",
+          "fake-ui",
+          "repeated-card-grid"
+        ]
+      },
+      "render_evidence": {
+        "screenshot_path": "slides/slide-01.png",
+        "width": 1600,
+        "height": 900,
+        "sha256": "replace-with-real-sha256",
+        "reviewed_at": "2026-01-01T00:00:00Z"
+      },
+      "hero_asset": {
+        "asset_id": "hero-01",
+        "role": "hero",
+        "subject_bbox_norm": [
+          0.45,
+          0.1,
+          0.48,
+          0.78
+        ],
+        "focal_point_norm": [
+          0.69,
+          0.48
+        ],
+        "visual_weight": "right-heavy",
+        "motion_direction": "radial",
+        "must_preserve": [
+          "中央核心",
+          "主要轨迹"
+        ],
+        "recommended_layout": "right-full-height",
+        "recommended_object_position": "67% 50%",
+        "mask_direction": "left-feather",
+        "image_object_contract": {
+          "object_mode": "photographic-cutout",
+          "integrity_lock": "pixel-faithful",
+          "extraction_mode": "alpha-cutout",
+          "edge_language": "paper-border",
+          "edge_width_px_at_1600": 14,
+          "support_substrate": "shadow-only",
+          "shadow_geometry": {
+            "direction_deg": 90,
+            "offset_px": [
+              10,
+              16
+            ],
+            "blur_px": 14,
+            "opacity": 0.28
+          },
+          "texture_scope": "background-only",
+          "occlusion_plan": "主体与标题建立一次受控遮挡，关键结构不被覆盖",
+          "family_id": "hero-photo-object-01",
+          "source_preservation": "不重绘、不镜像、不改关键文字与结构"
+        }
+      },
+      "qa": {
+        "rendered_in_browser": false,
+        "contact_sheet_reviewed": false,
+        "every_slide_reviewed_at_100_percent": false,
+        "title_overlap_free": false,
+        "text_clipping_free": false,
+        "subject_crop_safe": false,
+        "hard_image_edges_free": false,
+        "diagram_connections_valid": false,
+        "page_edge_check_passed": false,
+        "export_matches_preview": false,
+        "color_source_declared": false,
+        "default_blue_purple_palette_absent_or_justified": false,
+        "high_chroma_area_controlled": false,
+        "grayscale_hierarchy_passed": false,
+        "negative_space_intent_declared": false,
+        "accidental_dead_zone_free": false,
+        "support_layer_semantic": false,
+        "title_content_gap_safe": false,
+        "repeated_layout_signature_controlled": false,
+        "visual_weight_balanced": false,
+        "editable_delivery_or_exception_declared": false,
+        "static_resolved_state_passed": false,
+        "frame_scale_passed": false,
+        "web_chrome_absent": false,
+        "text_measured_after_fonts_loaded": false,
+        "real_copy_wireframe_reviewed": false,
+        "page_plan_linted": false,
+        "page_lifecycle_current": false,
+        "design_adherence_passed": false,
+        "parameter_stress_passed_or_not_applicable": false,
+        "review_notes_recorded": false,
+        "subject_identity_preserved": false,
+        "image_treatment_family_consistent": false,
+        "outline_shadow_geometry_consistent": false,
+        "texture_scope_respected": false,
+        "sticker_treatment_justified_or_not_applicable": false
+      },
+      "negative_space_contract": {
+        "density_mode": "speaker-led",
+        "primary_reading_task": "本页唯一主阅读任务",
+        "title_bbox_norm": [
+          0.06,
+          0.08,
+          0.46,
+          0.18
+        ],
+        "primary_content_bbox_norm": [
+          0.06,
+          0.32,
+          0.52,
+          0.42
+        ],
+        "hero_bbox_norm": [
+          0.58,
+          0.08,
+          0.38,
+          0.82
+        ],
+        "intentional_negative_space": [
+          {
+            "bbox_norm": [
+              0.46,
+              0.22,
+              0.1,
+              0.48
+            ],
+            "role": "breathing"
+          }
+        ],
+        "unassigned_voids": [],
+        "visual_weight_balance": "counterbalanced",
+        "support_layer_count": 1,
+        "repeated_module_signature": "none"
+      }
+    }
+  ]
+}

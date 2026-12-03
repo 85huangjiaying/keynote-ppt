@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>文明的计算 | 科技史演示系统</title>
+  <style>
+    @font-face {
+      font-family: "Deck Source Code Pro";
+      src: url("../fonts/source-code-pro/SourceCodePro-Regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+    }
+    :root {
+      --ink: #090908;
+      --ink-soft: #11110f;
+      --chalk: #ebe8df;
+      --paper: #dfdbcf;
+      --muted: #98968e;
+      --acid: #c3d58a;
+      --bronze: #a66c48;
+      --vermillion: #d94a35;
+      --line-light: rgba(235, 232, 223, 0.18);
+      --line-dark: rgba(9, 9, 8, 0.15);
+      --font-sans: system-ui, sans-serif;
+      --font-serif: serif;
+      --font-mono: "Deck Source Code Pro", "Source Code Pro", monospace;
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      --motion-fast: 160ms;
+      --motion-standard: 240ms;
+      --motion-narrative: 420ms;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #2b2b29; color: var(--chalk); }
+    body { padding: 56px 0; font-family: var(--font-sans); }
+    .deck { display: grid; gap: 56px; justify-content: center; }
+    .slide {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--ink);
+    }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.95'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+    .slide.light::after { mix-blend-mode: multiply; opacity: 0.034; }
+    .folio {
+      position: absolute;
+      right: 82px;
+      bottom: 51px;
+      z-index: 10;
+      font: 13px/1 var(--font-sans);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .source {
+      font: 12px/1.5 var(--font-mono);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .text-list {
+      --bullet-color: currentColor;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .text-list > li {
+      position: relative;
+      margin-top: 20px;
+      padding-left: 28px;
+      font-size: 24px;
+      line-height: 1.5;
+    }
+    .text-list > li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.66em;
+      width: 0.26em;
+      height: 0.26em;
+      border-radius: 50%;
+      background: var(--bullet-color);
+    }
+    .text-list ul {
+      margin: 12px 0 0;
+      padding: 0 0 0 34px;
+      list-style: none;
+      color: var(--muted);
+    }
+    .text-list ul li {
+      margin-top: 8px;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+    [data-reveal-step] {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 260ms var(--ease-out);
+    }
+    [data-reveal-step][data-visible="true"],
+    html[data-export-mode="static"] [data-reveal-step] {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal-step] { transition-duration: 1ms; }
+    }
+
+    /* Cover: a semantic computation trace replaces external reference imagery. */
+    .cover {
+      background:
+        radial-gradient(circle at 77% 46%, rgba(195, 213, 138, 0.10), transparent 25%),
+        linear-gradient(116deg, #090908 0%, #0c0c0a 52%, #11120e 100%);
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(9, 9, 8, 0.98) 0%, rgba(9, 9, 8, 0.88) 31%, rgba(9, 9, 8, 0.18) 62%, rgba(9, 9, 8, 0.02) 100%),
+        linear-gradient(0deg, rgba(9, 9, 8, 0.54) 0%, transparent 33%);
+    }
+    .cover-visual {
+      position: absolute;
+      z-index: 2;
+      right: 42px;
+      top: 72px;
+      width: 930px;
+      height: 750px;
+    }
+    .cover-visual .trace {
+      fill: none;
+      stroke: var(--acid);
+      stroke-width: 3;
+      opacity: 0.88;
+    }
+    .cover-visual .trace-echo {
+      fill: none;
+      stroke: var(--bronze);
+      stroke-width: 1.4;
+      opacity: 0.56;
+    }
+    .cover-visual .matrix-dot { fill: var(--chalk); }
+    .cover-visual .matrix-dot:nth-child(3n) { fill: var(--acid); }
+    .cover-copy {
+      position: absolute;
+      z-index: 4;
+      left: 92px;
+      top: 72px;
+      width: 700px;
+      height: 756px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cover h1 {
+      margin: 154px 0 0;
+      font-size: 118px;
+      line-height: 0.94;
+      font-weight: 540;
+    }
+    .cover h1 span { display: block; }
+    .cover .subtitle {
+      margin-top: 35px;
+      width: 510px;
+      font: 22px/1.65 var(--font-serif);
+      color: #c9c5ba;
+    }
+    .cover-evidence {
+      margin-top: auto;
+      display: flex;
+      gap: 62px;
+      align-items: baseline;
+      color: #b6b2a8;
+      font-size: 14px;
+    }
+    .cover-evidence strong {
+      color: var(--chalk);
+      font-size: 22px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .cover .folio { color: rgba(235, 232, 223, 0.68); }
+
+    /* Timeline: one continuous field, no time cards and no decorative nodes. */
+    .timeline-slide {
+      background:
+        linear-gradient(105deg, rgba(166, 108, 72, 0.09), transparent 39%),
+        var(--ink);
+    }
+    .timeline-title {
+      position: absolute;
+      left: 92px;
+      top: 72px;
+      z-index: 4;
+    }
+    .timeline-title h2 {
+      margin: 0;
+      font: 68px/1.02 var(--font-serif);
+      font-weight: 500;
+    }
+    .timeline-thesis {
+      position: absolute;
+      right: 92px;
+      top: 84px;
+      width: 430px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #aaa79e;
+    }
+    .year-field {
+      position: absolute;
+      left: 86px;
+      top: 236px;
+      color: rgba(235, 232, 223, 0.055);
+      font: 210px/1 var(--font-serif);
+      white-space: nowrap;
+      z-index: 1;
+    }
+    .timeline {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      top: 470px;
+      height: 286px;
+      z-index: 4;
+    }
+    .timeline-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56px;
+      height: 1px;
+      background: rgba(235, 232, 223, 0.30);
+    }
+    .timeline-line::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -1px;
+      width: 164px;
+      height: 3px;
+      background: var(--acid);
+    }
+    .eras {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .era { position: relative; padding-right: 38px; }
+    .era::before {
+      content: "";
+      position: absolute;
+      top: 42px;
+      left: 0;
+      width: 1px;
+      height: 30px;
+      background: rgba(235, 232, 223, 0.55);
+    }
+    .era:last-child::before { width: 3px; background: var(--acid); }
+    .era time {
+      display: block;
+      font: 18px/1 var(--font-mono);
+      color: var(--chalk);
+      font-variant-numeric: tabular-nums;
+    }
+    .era:last-child time { color: var(--acid); }
+    .era h3 {
+      margin: 101px 0 10px;
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 520;
+    }
+    .era p {
+      margin: 0;
+      max-width: 220px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .timeline-summary {
+      position: absolute;
+      left: 92px;
+      bottom: 56px;
+      display: flex;
+      gap: 20px;
+      align-items: baseline;
+    }
+    .timeline-summary strong {
+      font: 42px/1 var(--font-sans);
+      color: var(--bronze);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-summary span { font-size: 14px; color: var(--muted); }
+
+    /* Chart: one dominant chart, direct labels and anchored annotations. */
+    .chart-slide { background: var(--paper); color: var(--ink); }
+    .chart-head {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      top: 67px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .chart-head h2 {
+      margin: 0;
+      width: 820px;
+      font-size: 60px;
+      line-height: 1.05;
+      font-weight: 600;
+    }
+    .chart-head p {
+      margin: 8px 0 0;
+      width: 415px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #56554f;
+    }
+    .metric {
+      position: absolute;
+      left: 92px;
+      top: 288px;
+      z-index: 4;
+    }
+    .metric strong {
+      display: block;
+      font: 108px/0.9 var(--font-sans);
+      font-weight: 420;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric strong sup { font-size: 41px; color: #567a1e; }
+    .metric span {
+      display: block;
+      margin-top: 23px;
+      width: 280px;
+      font: 18px/1.55 var(--font-serif);
+      color: #57554e;
+    }
+    .metric .source { margin-top: 28px; }
+    .chart-svg {
+      position: absolute;
+      left: 390px;
+      right: 75px;
+      top: 255px;
+      width: 1135px;
+      height: 530px;
+      overflow: visible;
+    }
+    .chart-slide .folio { color: #68665f; }
+
+    /* Comparison: shared scale and direct labels, not four KPI tiles. */
+    .comparison-slide {
+      background:
+        radial-gradient(circle at 78% 38%, rgba(166, 108, 72, 0.08), transparent 28%),
+        var(--ink-soft);
+    }
+    .comparison-head {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      top: 70px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .comparison-head h2 {
+      margin: 0;
+      font: 60px/1.08 var(--font-serif);
+      font-weight: 500;
+    }
+    .comparison-head p {
+      margin: 0 0 4px;
+      width: 500px;
+      font: 19px/1.65 var(--font-serif);
+      color: #aaa79e;
+    }
+    .scale-labels {
+      position: absolute;
+      left: 525px;
+      right: 197px;
+      top: 280px;
+      display: flex;
+      justify-content: space-between;
+      font: 12px/1 var(--font-mono);
+      color: #77756e;
+      font-variant-numeric: tabular-nums;
+    }
+    .comparison-rows {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      top: 319px;
+      height: 430px;
+    }
+    .comparison-row {
+      position: relative;
+      height: 106px;
+      border-top: 1px solid rgba(235, 232, 223, 0.13);
+    }
+    .comparison-row:last-child { border-bottom: 1px solid rgba(235, 232, 223, 0.13); }
+    .medium {
+      position: absolute;
+      left: 0;
+      top: 31px;
+      width: 300px;
+      font-size: 24px;
+      color: var(--chalk);
+    }
+    .track {
+      position: absolute;
+      left: 433px;
+      right: 105px;
+      top: 52px;
+      height: 2px;
+      background: rgba(235, 232, 223, 0.13);
+    }
+    .track i {
+      display: block;
+      height: 3px;
+      margin-top: -1px;
+      background: #b6b2a8;
+    }
+    .comparison-row:last-child .track i { background: var(--acid); }
+    .value {
+      position: absolute;
+      right: 0;
+      top: 26px;
+      width: 74px;
+      text-align: right;
+      font: 31px/1 var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+    .comparison-row:last-child .value { color: var(--acid); }
+    .comparison-note {
+      position: absolute;
+      left: 92px;
+      bottom: 54px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Closing: the conclusion and one evidence block carry the page without decorative chrome. */
+    .closing-slide {
+      background: var(--ink);
+    }
+    .closing-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(166, 108, 72, 0.08), transparent 38%);
+    }
+    .closing-copy {
+      position: absolute;
+      z-index: 4;
+      left: 92px;
+      top: 72px;
+      width: 920px;
+      height: 750px;
+      display: flex;
+      flex-direction: column;
+    }
+    .closing-copy h2 {
+      margin: 152px 0 0;
+      font: 74px/1.14 var(--font-serif);
+      font-weight: 500;
+    }
+    .closing-copy h2 span { display: block; }
+    .closing-copy h2 em { color: var(--chalk); font-style: normal; }
+    .closing-copy p {
+      margin: 38px 0 0;
+      width: 620px;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #b6b2a8;
+    }
+    .closing-evidence {
+      position: absolute;
+      z-index: 4;
+      right: 92px;
+      top: 196px;
+      width: 330px;
+      height: 470px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .closing-evidence time {
+      font: 18px/1 var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .closing-evidence strong {
+      display: block;
+      margin-top: 22px;
+      font: 112px/0.88 var(--font-serif);
+      font-weight: 400;
+      color: var(--chalk);
+    }
+    .closing-evidence p {
+      margin: 20px 0 0;
+      font: 16px/1.8 var(--font-sans);
+      color: var(--muted);
+    }
+    .closing-evidence .shift-label {
+      font-size: 18px;
+      color: var(--acid);
+    }
+    .closing-slide .folio { color: rgba(235, 232, 223, 0.68); }
+  </style>
+</head>
+<body>
+  <main
+    class="deck"
+    data-output-mode="B"
+    data-delivery-stage="internal-preview"
+    data-density="speaker-led"
+    data-timing-plan="not-applicable"
+    data-panel-policy="strict"
+    data-creative-contract="declared"
+    data-semantic-visualization-contract="declared"
+    data-microcopy-policy="meaning-required"
+    data-hero-asset-mode="custom-illustration"
+    data-signature-visual="encoded-memory-trace"
+    data-rhythm-plan="quiet-tension-evidence-expansion-closure"
+    data-type-system="editorial-technical"
+    data-canvas-width="1600"
+    data-canvas-height="900"
+    data-aspect-ratio="16:9"
+    data-font-policy="system-only-preview"
+    data-font-manifest="../fonts/source-code-pro"
+    data-required-fonts="Deck Source Code Pro"
+    data-asset-manifest="../asset-manifest.json"
+  >
+    <section class="slide cover" data-slide="01" data-layout="hero-trace" data-master="editorial-hero" data-focus="diagram" data-visual-model="concept-geometry" data-claim-without-title="离散记忆单元沿平台转换轨迹加速聚合" data-rhythm-beat="quiet" aria-label="文明的计算封面">
+      <svg class="cover-visual" viewBox="0 0 930 750" role="img" aria-label="从穿孔信息到生成式网络的连续计算轨迹">
+        <defs>
+          <linearGradient id="traceFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#a66c48" stop-opacity="0.15"/>
+            <stop offset="0.48" stop-color="#c3d58a" stop-opacity="0.82"/>
+            <stop offset="1" stop-color="#ebe8df" stop-opacity="0.18"/>
+          </linearGradient>
+          <pattern id="memoryDots" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="2" fill="#ebe8df" opacity="0.16"/>
+            <circle cx="20" cy="20" r="1.4" fill="#c3d58a" opacity="0.24"/>
+          </pattern>
+        </defs>
+        <path d="M92 562 C185 505 205 250 342 315 C459 370 418 612 563 536 C676 477 659 203 824 162" class="trace-echo" data-role="geometric-mark" data-meaning="historical-computation-trace"/>
+        <path d="M92 562 C185 505 205 250 342 315 C459 370 418 612 563 536 C676 477 659 203 824 162" class="trace" data-role="geometric-mark" data-meaning="encoded-memory-acceleration"/>
+        <rect x="190" y="100" width="650" height="530" fill="url(#memoryDots)" opacity="0.9" data-role="geometric-mark" data-meaning="discrete-memory-units"/>
+        <g fill="none" stroke="url(#traceFade)" data-role="geometric-mark" data-meaning="platform-shift-connections">
+          <circle cx="342" cy="315" r="74" stroke-width="1.5"/>
+          <circle cx="563" cy="536" r="112" stroke-width="1"/>
+          <circle cx="824" cy="162" r="55" stroke-width="2"/>
+          <line x1="342" y1="315" x2="824" y2="162" opacity="0.35"/>
+          <line x1="563" y1="536" x2="824" y2="162" opacity="0.28"/>
+        </g>
+        <g fill="#090908" stroke="#c3d58a" stroke-width="3">
+          <circle cx="92" cy="562" r="8"/><circle cx="342" cy="315" r="9"/><circle cx="563" cy="536" r="9"/><circle cx="824" cy="162" r="10"/>
+        </g>
+        <g fill="#aaa79e" font-family="system-ui, sans-serif" font-size="16">
+          <text x="64" y="596" data-role="microcopy" data-purpose="object-label">机械程序</text>
+          <text x="298" y="282" data-role="microcopy" data-purpose="object-label">穿孔编码</text>
+          <text x="510" y="582" data-role="microcopy" data-purpose="object-label">网络寻址</text>
+          <text x="765" y="128" data-role="microcopy" data-purpose="object-label">生成模型</text>
+        </g>
+      </svg>
+      <div class="cover-copy">
+        <h1><span data-prop-id="title_line_1">文明的</span><span data-prop-id="title_line_2">计算</span></h1>
+        <div class="subtitle" data-prop-id="subtitle">当机械、记忆与算法沿着同一条时间轴重叠，我们重新看见技术如何塑造人类。</div>
+        <div class="cover-evidence"><span><strong>183</strong> 年观察跨度</span><span><strong>5</strong> 次媒介换挡</span></div>
+      </div>
+      <div class="folio" data-role="microcopy" data-purpose="navigation">01 / 05</div>
+    </section>
+
+    <section class="slide timeline-slide" data-slide="02" data-layout="continuous-timeline" data-master="editorial-analysis" data-focus="timeline" data-rhythm-beat="tension" aria-label="从机械程序到生成模型的历史时间轴">
+      <header class="timeline-title">
+        <h2>从刻痕到算法</h2>
+      </header>
+      <p class="timeline-thesis">媒介每变化一次，知识就获得一种新的速度。真正被升级的不是载体，而是文明组织记忆的方式。</p>
+      <div class="year-field" aria-hidden="true">1843—2026</div>
+      <div class="timeline">
+        <div class="timeline-line" data-role="semantic-line" data-purpose="axis" data-meaning="historical-time-axis"></div>
+        <div class="eras">
+          <article class="era"><time>1843</time><h3>机械程序</h3><p>算法第一次脱离具体运算，成为可复用的思想结构。</p></article>
+          <article class="era"><time>1890</time><h3>穿孔数据</h3><p>社会首次被系统地编码、排序与统计。</p></article>
+          <article class="era"><time>1947</time><h3>电子开关</h3><p>信息以电流速度迁移，计算进入工业规模。</p></article>
+          <article class="era"><time>1989</time><h3>网络链接</h3><p>知识不再依赖位置，而是依赖关系与寻址。</p></article>
+          <article class="era"><time>2026</time><h3>生成式记忆</h3><p>模型不只检索过去，也把过去压缩为新的表达。</p></article>
+        </div>
+      </div>
+      <div class="timeline-summary"><strong>183</strong><span>年持续加速的编码史</span></div>
+      <div class="folio" data-role="microcopy" data-purpose="navigation">02 / 05</div>
+    </section>
+
+    <section class="slide chart-slide light" data-slide="03" data-layout="finding-plus-chart" data-master="editorial-analysis" data-focus="chart" data-rhythm-beat="evidence" aria-label="计算规模增长数据图">
+      <header class="chart-head">
+        <div><h2>增长从来不是平滑的</h2></div>
+        <p>每一次平台迁移，都把新的工作负载推入可行区间，并重新定义什么叫“复杂”。</p>
+      </header>
+      <aside class="metric"><strong>10<sup>15</sup>×</strong><span>从早期机电计算到现代加速集群，单位时间操作量跨越十五个数量级。</span><div class="source" data-role="microcopy" data-purpose="source">示意指数 · 对数尺度<br />观察区间：1940—2026</div></aside>
+      <svg class="chart-svg" viewBox="0 0 1135 530" role="img" aria-label="1940到2026计算规模指数增长曲线">
+        <g stroke="rgba(9,9,8,.13)" stroke-width="1" data-role="geometric-mark" data-meaning="logarithmic-reference-grid">
+          <line x1="44" y1="55" x2="1100" y2="55"/><line x1="44" y1="150" x2="1100" y2="150"/><line x1="44" y1="245" x2="1100" y2="245"/><line x1="44" y1="340" x2="1100" y2="340"/><line x1="44" y1="435" x2="1100" y2="435"/>
+        </g>
+        <g fill="#6a675f" font-family="Deck Source Code Pro, monospace" font-size="12">
+          <text x="0" y="59">10¹⁵</text><text x="0" y="154">10¹²</text><text x="0" y="249">10⁹</text><text x="0" y="344">10⁶</text><text x="0" y="439">10³</text>
+          <text x="44" y="492">1940</text><text x="272" y="492">1960</text><text x="500" y="492">1980</text><text x="728" y="492">2000</text><text x="956" y="492">2020</text><text x="1062" y="492">2026</text>
+        </g>
+        <path d="M44 435 C135 429 211 414 277 399 S410 362 480 331 S610 275 680 226 S805 158 874 119 S1013 76 1100 48 L1100 435 L44 435 Z" fill="rgba(184,255,61,.16)"/>
+        <path d="M44 435 C135 429 211 414 277 399 S410 362 480 331 S610 275 680 226 S805 158 874 119 S1013 76 1100 48" fill="none" stroke="#567a1e" stroke-width="4" data-role="geometric-mark" data-meaning="indexed-compute-growth"/>
+        <g stroke="#a66c48" stroke-width="2" data-role="geometric-mark" data-meaning="platform-shift-markers">
+          <line x1="480" y1="331" x2="480" y2="435"/><line x1="680" y1="226" x2="680" y2="435"/><line x1="874" y1="119" x2="874" y2="435"/>
+        </g>
+        <g fill="#dfdbcf" stroke="#567a1e" stroke-width="3">
+          <circle cx="480" cy="331" r="7"/><circle cx="680" cy="226" r="7"/><circle cx="874" cy="119" r="7"/><circle cx="1100" cy="48" r="8"/>
+        </g>
+        <g fill="#4f4d47" font-family="system-ui, sans-serif" font-size="13">
+          <text x="420" y="308">微处理器普及</text><text x="619" y="203">互联网规模</text><text x="809" y="96">并行计算</text>
+        </g>
+        <g fill="#2d2c28" font-family="system-ui, sans-serif" font-size="15">
+          <text x="915" y="178">2012 之后，模型规模</text><text x="915" y="201">与专用硬件开始共振</text>
+        </g>
+        <line x1="901" y1="155" x2="875" y2="123" stroke="#a66c48" stroke-width="2"/>
+      </svg>
+      <div class="folio" data-role="microcopy" data-purpose="navigation">03 / 05</div>
+    </section>
+
+    <section class="slide comparison-slide" data-slide="04" data-layout="shared-scale-comparison" data-master="editorial-analysis" data-focus="data" data-rhythm-beat="expansion" aria-label="不同记忆媒介的组合自由度比较">
+      <header class="comparison-head">
+        <div><h2>历史一旦可寻址，就开始可组合</h2></div>
+        <p>同一把尺子比较四种媒介。边界不再来自容器，而来自共同尺度和直接标签。</p>
+      </header>
+      <div class="scale-labels" data-role="microcopy" data-purpose="data-label"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
+      <div class="comparison-rows">
+        <div class="comparison-row"><div class="medium">口述记忆</div><div class="track"><i style="width:18%"></i></div><div class="value">1.8</div></div>
+        <div class="comparison-row"><div class="medium">印刷档案</div><div class="track"><i style="width:46%"></i></div><div class="value">4.6</div></div>
+        <div class="comparison-row"><div class="medium">网络知识</div><div class="track"><i style="width:74%"></i></div><div class="value">7.4</div></div>
+        <div class="comparison-row"><div class="medium">生成模型</div><div class="track"><i style="width:91%"></i></div><div class="value">9.1</div></div>
+      </div>
+      <div class="comparison-note" data-role="microcopy" data-purpose="source">示意指数：综合可复制性、寻址速度与组合自由度</div>
+      <div class="folio" data-role="microcopy" data-purpose="navigation">04 / 05</div>
+    </section>
+
+    <section class="slide closing-slide" data-slide="05" data-layout="typographic-conclusion" data-master="editorial-hero" data-focus="quote" data-rhythm-beat="closure" aria-label="关于技术与记忆的结论">
+      <div class="closing-copy">
+        <h2><span>未来不是更快的机器，</span><span>而是更长的<em>记忆。</em></span></h2>
+        <p>技术的终点并非替代历史，而是让更多历史成为可理解、可连接、可重新创造的材料。</p>
+      </div>
+      <aside class="closing-evidence">
+        <div><time>1843—2026</time><strong>183</strong><p>年持续扩展的可编码记忆</p></div>
+        <div><div class="shift-label">五次媒介换挡</div><p>机械程序 · 穿孔编码 · 电子计算<br />网络寻址 · 生成模型</p></div>
+      </aside>
+      <div class="folio" data-role="microcopy" data-purpose="navigation">05 / 05</div>
+    </section>
+  </main>
+</body>
+</html>

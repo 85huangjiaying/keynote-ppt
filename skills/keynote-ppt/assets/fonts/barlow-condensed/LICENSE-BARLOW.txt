@@ -1,0 +1,5 @@
+Barlow Condensed — Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Source of this copy: Google Fonts distribution of Barlow Condensed Bold (woff2), taken from a local
+checkout (heygen-com/hyperframes registry/blocks/lower-third-bild/assets/fonts).
+Only the Bold (700) weight is bundled. Used for 01/02/03 numbering in launch-keynote templates.

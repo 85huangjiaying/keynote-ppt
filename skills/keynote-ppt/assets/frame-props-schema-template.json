@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frame safe props",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title_line_1": {
+      "type": "string",
+      "default": "文明的",
+      "maxLength": 18
+    },
+    "title_line_2": {
+      "type": "string",
+      "default": "计算",
+      "maxLength": 24
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "当机械、记忆与算法沿着同一条时间轴重叠，我们重新看见技术如何塑造人类。",
+      "maxLength": 88
+    },
+    "hero_image": {
+      "type": "string",
+      "format": "local-asset",
+      "description": "Optional local project asset; add a matching data-prop-id before using it"
+    }
+  },
+  "required": ["title_line_1", "title_line_2"]
+}

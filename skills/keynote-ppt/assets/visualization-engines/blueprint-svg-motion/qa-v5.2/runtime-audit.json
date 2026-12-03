@@ -1,0 +1,92 @@
+{
+  "01-capacitive-touch": {
+    "duration": 4.8,
+    "elapsedMs": 713.3999999994412,
+    "actualAdvance": 0.14929166666666654,
+    "expectedAdvance": 0.1486249999998836,
+    "absoluteError": 0.0006666666667829446,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "02-gaussian-blur": {
+    "duration": 5,
+    "elapsedMs": 711.7000000001863,
+    "actualAdvance": 0.1433199999999999,
+    "expectedAdvance": 0.14234000000003727,
+    "absoluteError": 0.0009799999999626219,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "03-cubic-bezier": {
+    "duration": 6,
+    "elapsedMs": 717.4000000003725,
+    "actualAdvance": 0.11943333333333325,
+    "expectedAdvance": 0.11956666666672876,
+    "absoluteError": 0.00013333333339550502,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "04-rasterization": {
+    "duration": 5.6,
+    "elapsedMs": 716.8000000007451,
+    "actualAdvance": 0.12796428571428578,
+    "expectedAdvance": 0.12800000000013306,
+    "absoluteError": 3.5714285847282534e-05,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "05-crt-electron-beam": {
+    "duration": 4.5,
+    "elapsedMs": 719.7000000001863,
+    "actualAdvance": 0.1592666666666666,
+    "expectedAdvance": 0.15993333333337473,
+    "absoluteError": 0.0006666666667081156,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "06-hard-disk-drive": {
+    "duration": 5.2,
+    "elapsedMs": 725.5999999996275,
+    "actualAdvance": 0.14101923076923062,
+    "expectedAdvance": 0.1395384615383899,
+    "absoluteError": 0.0014807692308407283,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "07-tn-lcd": {
+    "duration": 5,
+    "elapsedMs": 713.5999999996275,
+    "actualAdvance": 0.1433199999999999,
+    "expectedAdvance": 0.1427199999999255,
+    "absoluteError": 0.0006000000000744021,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "08-rolling-shutter": {
+    "duration": 4.6,
+    "elapsedMs": 722.2999999998137,
+    "actualAdvance": 0.1594347826086956,
+    "expectedAdvance": 0.1570217391303943,
+    "absoluteError": 0.002413043478301291,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "09-dynamic-speaker": {
+    "duration": 4.4,
+    "elapsedMs": 729.5999999996275,
+    "actualAdvance": 0.16665909090909092,
+    "expectedAdvance": 0.16581818181809713,
+    "absoluteError": 0.0008409090909937966,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  },
+  "10-iris-aperture": {
+    "duration": 5.4,
+    "elapsedMs": 712.8999999994412,
+    "actualAdvance": 0.13270370370370377,
+    "expectedAdvance": 0.13201851851841503,
+    "absoluteError": 0.0006851851852887336,
+    "timingPass": true,
+    "pauseStopsRAF": true
+  }
+}
