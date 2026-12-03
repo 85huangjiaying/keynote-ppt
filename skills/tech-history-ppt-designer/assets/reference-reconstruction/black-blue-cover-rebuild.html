@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN" data-export-mode="static">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>黑蓝材料封面重建示例</title>
+  <style>
+    @font-face {
+      font-family: "Deck Source Code Pro";
+      src: url("../fonts/source-code-pro/SourceCodePro-Regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+    }
+    :root {
+      --black: #000;
+      --white: #f0f1f2;
+      --blue: #082af2;
+      --gray: #363840;
+      --font-sans: system-ui, sans-serif;
+      --font-mono: "Deck Source Code Pro", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #252525; }
+    body { padding: 32px 0; font-family: var(--font-sans); }
+    .deck { display: grid; place-items: center; }
+    .slide {
+      position: relative;
+      width: 960px;
+      height: 540px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--black);
+      color: var(--white);
+    }
+    .perimeter-taxonomy {
+      position: absolute;
+      inset: 20px 0 auto;
+      z-index: 9;
+      height: 12px;
+      color: rgba(240, 241, 242, 0.76);
+      font: 7px/1 var(--font-sans);
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .perimeter-taxonomy span { position: absolute; top: 0; white-space: nowrap; }
+    .perimeter-taxonomy span:nth-child(1) { left: 42px; }
+    .perimeter-taxonomy span:nth-child(2) { left: 224px; }
+    .perimeter-taxonomy span:nth-child(3) { left: 443px; }
+    .perimeter-taxonomy span:nth-child(4) { left: 666px; }
+    .perimeter-taxonomy span:nth-child(5) { right: 45px; text-transform: none; }
+
+    .signal-pair {
+      position: absolute;
+      z-index: 8;
+      left: 67px;
+      top: 118px;
+      width: 19px;
+      height: 14px;
+    }
+    .signal-pair::before,
+    .signal-pair::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .signal-pair::before { left: 0; background: var(--white); }
+    .signal-pair::after { left: 6px; background: #1028ff; }
+
+    .year-anchor {
+      position: absolute;
+      z-index: 3;
+      left: 63px;
+      top: 135px;
+      margin: 0;
+      color: transparent;
+      font: 500 140px/.92 var(--font-sans);
+      letter-spacing: -10px;
+      -webkit-text-stroke: 1px rgba(240, 241, 242, 0.34);
+      text-rendering: geometricPrecision;
+    }
+    .title {
+      position: absolute;
+      z-index: 7;
+      left: 64px;
+      top: 233px;
+      margin: 0;
+      color: var(--white);
+      font-size: 47px;
+      line-height: 1.08;
+      font-weight: 720;
+      letter-spacing: 7px;
+      white-space: nowrap;
+      text-shadow:
+        1px 0 0 rgba(0, 42, 255, 0.54),
+        -1px 0 0 rgba(0, 42, 255, 0.25),
+        0 0 4px rgba(0, 42, 255, 0.35);
+    }
+    .brand-mark {
+      position: absolute;
+      z-index: 7;
+      left: 67px;
+      top: 308px;
+      width: 166px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      padding: 0 15px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 241, 242, 0.55);
+      border-radius: 9px;
+      background:
+        linear-gradient(90deg, rgba(28, 29, 32, .96) 0 70%, rgba(7, 19, 85, .92) 86%, #071dff 100%);
+      color: #fff;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, .06);
+      font: italic 800 20px/1 var(--font-sans);
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+    .brand-mark .code { margin-right: 4px; font: 800 17px/1 var(--font-mono); letter-spacing: -2px; }
+    .brand-mark .cursor { margin-left: 1px; color: rgba(255, 255, 255, .8); }
+
+    .core-disc {
+      position: absolute;
+      z-index: 1;
+      left: 575px;
+      top: 111px;
+      width: 347px;
+      height: 347px;
+      border-radius: 50%;
+      background: #0b27f3;
+      box-shadow: 0 0 30px rgba(0, 34, 255, .12);
+    }
+    .material-surface {
+      position: absolute;
+      z-index: 2;
+      left: 600px;
+      top: 66px;
+      width: 292px;
+      height: 391px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 229, 240, .52);
+      border-radius: 55px;
+      transform: rotate(18.5deg);
+      transform-origin: 50% 50%;
+      background:
+        linear-gradient(180deg, rgba(18, 20, 26, .56) 0%, rgba(18, 20, 26, .08) 18%, transparent 28%),
+        radial-gradient(ellipse 100% 82% at 48% 45%, rgba(4, 48, 255, .99) 0 46%, rgba(5, 39, 244, .95) 62%, rgba(6, 25, 156, .90) 80%, rgba(27, 28, 33, .97) 100%),
+        linear-gradient(140deg, rgba(255,255,255,.12), transparent 35%);
+      box-shadow:
+        inset 24px 28px 48px rgba(255, 255, 255, .045),
+        inset -28px -34px 55px rgba(0, 0, 0, .52),
+        0 22px 50px rgba(0, 0, 0, .25);
+    }
+    .material-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .36;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    }
+    .material-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(130deg, rgba(255,255,255,.05), transparent 28%),
+        radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(0,0,0,.24) 100%);
+    }
+    .echo-crop {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .offcanvas-echo {
+      position: absolute;
+      left: -60px;
+      top: 470px;
+      width: 350px;
+      height: 250px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 229, 240, .58);
+      border-radius: 52px;
+      transform: rotate(-52deg);
+      background:
+        radial-gradient(ellipse at 28% 32%, rgba(4, 48, 255, .96), rgba(7, 27, 174, .72) 32%, rgba(26, 29, 42, .96) 68%, #111216 100%);
+      box-shadow: inset -32px -24px 50px rgba(0,0,0,.5), 0 0 34px rgba(0, 30, 255, .22);
+    }
+    .offcanvas-echo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .26;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    }
+    .brand-punctuation {
+      position: absolute;
+      z-index: 8;
+      right: 49px;
+      bottom: 35px;
+      display: flex;
+      gap: 4px;
+    }
+    .brand-punctuation i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0b2bff;
+    }
+    .brand-punctuation i:nth-child(2) { background: var(--white); }
+  </style>
+</head>
+<body>
+  <main
+    class="deck"
+    data-output-mode="C"
+    data-delivery-stage="internal-preview"
+    data-density="speaker-led"
+    data-timing-plan="not-applicable"
+    data-panel-policy="strict"
+    data-creative-contract="declared"
+    data-semantic-visualization-contract="declared"
+    data-microcopy-policy="meaning-required"
+    data-hero-asset-mode="custom-illustration"
+    data-signature-visual="bounded-core-material"
+    data-rhythm-plan="quiet-tension-identity"
+    data-canvas-width="960"
+    data-canvas-height="540"
+    data-aspect-ratio="16:9"
+    data-font-policy="system-only-preview"
+    data-font-manifest="../fonts/source-code-pro"
+    data-required-fonts="Deck Source Code Pro"
+    data-asset-manifest="../asset-manifest.json"
+  >
+    <section class="slide" data-slide="01" data-layout="asymmetric-material-cover" data-master="editorial-hero" data-focus="type" data-rhythm-beat="quiet" data-page-role="cover" aria-label="黑蓝材料团队介绍封面重建示例">
+      <nav class="perimeter-taxonomy" data-role="microcopy" data-purpose="taxonomy" aria-label="团队能力分类">
+        <span>AI</span><span>INSIGHT</span><span>BRANDING</span><span>CONTENT</span><span>idea</span>
+      </nav>
+      <div class="signal-pair" data-role="geometric-mark" data-meaning="brand-signal-punctuation" aria-hidden="true"></div>
+      <div class="core-disc" data-role="geometric-mark" data-meaning="high-energy-core-substrate" aria-hidden="true"></div>
+      <div class="material-surface" data-role="geometric-mark" data-meaning="hard-surface-modulating-core-energy" aria-hidden="true"></div>
+      <div class="echo-crop" data-allow-overflow="intentional-crop" aria-hidden="true">
+        <div class="offcanvas-echo" data-role="geometric-mark" data-meaning="off-canvas-material-continuation"></div>
+      </div>
+      <div class="year-anchor" aria-label="年份 2026">2026</div>
+      <h1 class="title">硬核派公司介绍</h1>
+      <div class="brand-mark" aria-label="AGICORE 品牌标识"><span class="code">&lt;/&gt;</span>AGICORE<span class="cursor">_</span></div>
+      <div class="brand-punctuation" data-role="geometric-mark" data-meaning="brand-closing-punctuation" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+  </main>
+</body>
+</html>

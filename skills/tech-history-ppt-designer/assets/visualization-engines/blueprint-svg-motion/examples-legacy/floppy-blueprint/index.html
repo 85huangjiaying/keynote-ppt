@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-state="boot">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blueprint Motion — 3.5&quot; Floppy Disk</title>
+<style>
+  :root{
+    --paper:#f8f8f6;
+    --ink:#161616;
+    --blue:#244bf2;
+    --blue-soft:#9aabf7;
+    --blue-pale:#e9edff;
+    --grid:rgba(36,75,242,.115);
+    --muted:#8b8b87;
+    --ease:cubic-bezier(.65,0,.35,1);
+    --mono:"Courier New","Nimbus Mono PS",monospace;
+    --serif:"Times New Roman","Nimbus Roman",serif;
+  }
+  *{box-sizing:border-box}
+  figure{margin:0}
+  html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+  body{font-family:var(--serif);overflow-x:hidden}
+  .page{width:min(1700px,calc(100vw - 72px));margin:0 auto;padding:48px 0 100px}
+  .masthead{display:grid;grid-template-columns:1.18fr .82fr;align-items:start;gap:48px}
+  .wordmark{margin:0;width:min(783px,100%);height:63px;color:var(--blue);line-height:0}
+  .wordmark svg{display:block;width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}
+  .deck{justify-self:end;margin:17px 0 0;text-align:right;font-size:18px;line-height:1.25;max-width:560px}
+  .deck strong{font-weight:700}
+  .rule{height:10px;margin:55px 0 50px;background-image:linear-gradient(45deg,transparent 42%,var(--muted) 43% 53%,transparent 54%),linear-gradient(-45deg,transparent 42%,var(--muted) 43% 53%,transparent 54%);background-position:0 0,0 0;background-size:8px 8px;opacity:.34}
+  .hero-grid{display:grid;grid-template-columns:515px minmax(0,1fr);gap:70px;align-items:start}
+  .copy{font-size:18px;line-height:1.38;padding-top:0}
+  .copy p{margin:0 0 35px}
+  .copy p:first-child:first-letter{float:left;font-size:60px;line-height:.76;margin:8px 7px 0 0}
+  .mini-figure{position:relative;height:225px;margin:22px 0 34px;border:1px dotted rgba(36,75,242,.12);background-image:radial-gradient(circle,var(--grid) .6px,transparent .75px);background-size:5px 5px;overflow:hidden}
+  .mini-figure .fig-no{position:absolute;left:8px;top:10px;font:11px/1 var(--mono);color:var(--muted);writing-mode:vertical-rl}
+  .mini-figure svg{width:100%;height:100%;display:block}
+  .blueprint-stage{position:relative;height:1050px;border:1px dotted rgba(36,75,242,.12);background-image:radial-gradient(circle,var(--grid) .52px,transparent .7px);background-size:5px 5px;overflow:hidden;isolation:isolate}
+  .blueprint-stage::before{content:"FIG_001";position:absolute;left:10px;top:10px;z-index:4;font:11px/1 var(--mono);color:var(--muted);writing-mode:vertical-rl}
+  .blueprint-stage::after{content:'[ 3.5\" FLOPPY DISK ]';position:absolute;right:10px;top:10px;z-index:4;font:11px/1 var(--mono);color:var(--muted);writing-mode:vertical-rl}
+  #blueprint{width:100%;height:100%;display:block;overflow:visible}
+  #blueprint *{vector-effect:non-scaling-stroke}
+  .stroke{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .stroke-thin{fill:none;stroke:var(--blue);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round}
+  .fill-ghost{fill:rgba(232,236,255,.32);stroke:var(--blue);stroke-width:1.6;stroke-linejoin:round}
+  .disk-fill{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.7}
+  .paper-fill{fill:var(--paper)}
+  .guide{fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:9 8;opacity:.72}
+  .leader{fill:none;stroke:var(--blue);stroke-width:1.05;opacity:.9}
+  .label{font:12px/1 "Noto Sans Mono",var(--mono);font-weight:600;letter-spacing:.15px;fill:var(--blue)}
+  .part{transform-box:fill-box;transform-origin:center;will-change:transform,opacity;opacity:0;transition:transform 1.8s var(--ease),opacity .6s ease}
+  .part.top{transform:translateY(410px)}
+  .part.liner-upper{transform:translateY(220px)}
+  .part.disk{transform:translateY(70px)}
+  .part.liner-lower{transform:translateY(-15px)}
+  .part.bottom{transform:translateY(-220px)}
+  .part.shutter{transform:translate(330px,-320px)}
+  .part.write-tab{transform:translate(-310px,-165px)}
+  .ambient{transform-box:fill-box;transform-origin:center}
+  .guides,.annotations{opacity:0;transition:opacity .62s ease}
+  html[data-state="assembled"] .part{opacity:1}
+  html[data-state="exploded"] .part,html[data-state="snapshot"] .part{opacity:1;transform:translate(0,0)}
+  html[data-state="exploded"] .guides,html[data-state="exploded"] .annotations,
+  html[data-state="snapshot"] .guides,html[data-state="snapshot"] .annotations{opacity:1}
+  html[data-state="exploded"] .part.top{transition-delay:0ms}
+  html[data-state="exploded"] .part.liner-upper{transition-delay:90ms}
+  html[data-state="exploded"] .part.disk{transition-delay:180ms}
+  html[data-state="exploded"] .part.liner-lower{transition-delay:270ms}
+  html[data-state="exploded"] .part.bottom{transition-delay:360ms}
+  html[data-state="exploded"] .part.shutter,html[data-state="exploded"] .part.write-tab{transition-delay:460ms}
+  html[data-state="exploded"] .guides{transition-delay:1.58s}
+  html[data-state="exploded"] .annotations{transition-delay:1.86s}
+  html[data-state="exploded"] .ambient{animation:microFloat 5s ease-in-out infinite alternate}
+  html[data-state="exploded"] .disk .ambient{animation-delay:-1.2s}
+  html[data-state="exploded"] .liner-lower .ambient{animation-delay:-2.4s}
+  html[data-state="snapshot"] .ambient{animation:none!important}
+  @keyframes microFloat{from{transform:translateY(-1.3px)}to{transform:translateY(1.5px)}}
+  .draw{stroke-dasharray:var(--path-length,1200);stroke-dashoffset:var(--path-length,1200)}
+  html[data-drawn="1"] .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.08s var(--ease)}
+  .draw.d2{transition-delay:80ms!important}.draw.d3{transition-delay:160ms!important}.draw.d4{transition-delay:240ms!important}
+  .controls{position:absolute;left:50%;bottom:18px;z-index:8;display:flex;gap:10px;align-items:center;transform:translateX(-50%);font:11px/1 var(--mono);color:var(--blue)}
+  .controls button{appearance:none;border:1px solid rgba(36,75,242,.55);background:rgba(248,248,246,.86);color:var(--blue);font:inherit;padding:8px 12px;cursor:pointer}
+  .controls button:hover{background:var(--blue);color:white}
+  .motion-note{opacity:.58;white-space:nowrap}
+  .footer-note{margin-top:18px;text-align:center;color:var(--muted);font:11px/1.4 var(--mono)}
+  @media (max-width:1100px){
+    .page{width:min(960px,calc(100vw - 30px));padding-top:24px}.wordmark{height:auto}.deck{font-size:15px}.hero-grid{grid-template-columns:1fr}.copy{display:none}.blueprint-stage{height:min(1050px,110vw)}
+  }
+  @media (prefers-reduced-motion:reduce){.part,.guides,.annotations,.draw{transition:none!important}.ambient{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <h1 class="wordmark" aria-label="Making Software"><svg viewBox="0 0 783 63" role="img" aria-hidden="true"><path fill="currentColor" d="M0 0h9v9h-9ZM36 0h9v9h-9ZM0 9h9v9h-9ZM9 9h9v9h-9ZM27 9h9v9h-9ZM36 9h9v9h-9ZM0 18h9v9h-9ZM18 18h9v9h-9ZM36 18h9v9h-9ZM0 27h9v9h-9ZM18 27h9v9h-9ZM36 27h9v9h-9ZM0 36h9v9h-9ZM36 36h9v9h-9ZM0 45h9v9h-9ZM36 45h9v9h-9ZM0 54h9v9h-9ZM36 54h9v9h-9ZM63 0h9v9h-9ZM72 0h9v9h-9ZM81 0h9v9h-9ZM54 9h9v9h-9ZM90 9h9v9h-9ZM54 18h9v9h-9ZM90 18h9v9h-9ZM54 27h9v9h-9ZM63 27h9v9h-9ZM72 27h9v9h-9ZM81 27h9v9h-9ZM90 27h9v9h-9ZM54 36h9v9h-9ZM90 36h9v9h-9ZM54 45h9v9h-9ZM90 45h9v9h-9ZM54 54h9v9h-9ZM90 54h9v9h-9ZM108 0h9v9h-9ZM144 0h9v9h-9ZM108 9h9v9h-9ZM135 9h9v9h-9ZM108 18h9v9h-9ZM126 18h9v9h-9ZM108 27h9v9h-9ZM117 27h9v9h-9ZM108 36h9v9h-9ZM126 36h9v9h-9ZM108 45h9v9h-9ZM135 45h9v9h-9ZM108 54h9v9h-9ZM144 54h9v9h-9ZM162 0h9v9h-9ZM171 0h9v9h-9ZM180 0h9v9h-9ZM189 0h9v9h-9ZM198 0h9v9h-9ZM180 9h9v9h-9ZM180 18h9v9h-9ZM180 27h9v9h-9ZM180 36h9v9h-9ZM180 45h9v9h-9ZM162 54h9v9h-9ZM171 54h9v9h-9ZM180 54h9v9h-9ZM189 54h9v9h-9ZM198 54h9v9h-9ZM216 0h9v9h-9ZM252 0h9v9h-9ZM216 9h9v9h-9ZM225 9h9v9h-9ZM252 9h9v9h-9ZM216 18h9v9h-9ZM234 18h9v9h-9ZM252 18h9v9h-9ZM216 27h9v9h-9ZM243 27h9v9h-9ZM252 27h9v9h-9ZM216 36h9v9h-9ZM252 36h9v9h-9ZM216 45h9v9h-9ZM252 45h9v9h-9ZM216 54h9v9h-9ZM252 54h9v9h-9ZM279 0h9v9h-9ZM288 0h9v9h-9ZM297 0h9v9h-9ZM270 9h9v9h-9ZM306 9h9v9h-9ZM270 18h9v9h-9ZM270 27h9v9h-9ZM288 27h9v9h-9ZM297 27h9v9h-9ZM306 27h9v9h-9ZM270 36h9v9h-9ZM306 36h9v9h-9ZM270 45h9v9h-9ZM306 45h9v9h-9ZM279 54h9v9h-9ZM288 54h9v9h-9ZM297 54h9v9h-9ZM360 0h9v9h-9ZM369 0h9v9h-9ZM378 0h9v9h-9ZM387 0h9v9h-9ZM351 9h9v9h-9ZM351 18h9v9h-9ZM360 27h9v9h-9ZM369 27h9v9h-9ZM378 27h9v9h-9ZM387 36h9v9h-9ZM387 45h9v9h-9ZM351 54h9v9h-9ZM360 54h9v9h-9ZM369 54h9v9h-9ZM378 54h9v9h-9ZM414 0h9v9h-9ZM423 0h9v9h-9ZM432 0h9v9h-9ZM405 9h9v9h-9ZM441 9h9v9h-9ZM405 18h9v9h-9ZM441 18h9v9h-9ZM405 27h9v9h-9ZM441 27h9v9h-9ZM405 36h9v9h-9ZM441 36h9v9h-9ZM405 45h9v9h-9ZM441 45h9v9h-9ZM414 54h9v9h-9ZM423 54h9v9h-9ZM432 54h9v9h-9ZM459 0h9v9h-9ZM468 0h9v9h-9ZM477 0h9v9h-9ZM486 0h9v9h-9ZM495 0h9v9h-9ZM459 9h9v9h-9ZM459 18h9v9h-9ZM459 27h9v9h-9ZM468 27h9v9h-9ZM477 27h9v9h-9ZM486 27h9v9h-9ZM459 36h9v9h-9ZM459 45h9v9h-9ZM459 54h9v9h-9ZM513 0h9v9h-9ZM522 0h9v9h-9ZM531 0h9v9h-9ZM540 0h9v9h-9ZM549 0h9v9h-9ZM531 9h9v9h-9ZM531 18h9v9h-9ZM531 27h9v9h-9ZM531 36h9v9h-9ZM531 45h9v9h-9ZM531 54h9v9h-9ZM567 0h9v9h-9ZM603 0h9v9h-9ZM567 9h9v9h-9ZM603 9h9v9h-9ZM567 18h9v9h-9ZM603 18h9v9h-9ZM567 27h9v9h-9ZM585 27h9v9h-9ZM603 27h9v9h-9ZM567 36h9v9h-9ZM585 36h9v9h-9ZM603 36h9v9h-9ZM567 45h9v9h-9ZM576 45h9v9h-9ZM594 45h9v9h-9ZM603 45h9v9h-9ZM567 54h9v9h-9ZM603 54h9v9h-9ZM630 0h9v9h-9ZM639 0h9v9h-9ZM648 0h9v9h-9ZM621 9h9v9h-9ZM657 9h9v9h-9ZM621 18h9v9h-9ZM657 18h9v9h-9ZM621 27h9v9h-9ZM630 27h9v9h-9ZM639 27h9v9h-9ZM648 27h9v9h-9ZM657 27h9v9h-9ZM621 36h9v9h-9ZM657 36h9v9h-9ZM621 45h9v9h-9ZM657 45h9v9h-9ZM621 54h9v9h-9ZM657 54h9v9h-9ZM675 0h9v9h-9ZM684 0h9v9h-9ZM693 0h9v9h-9ZM702 0h9v9h-9ZM675 9h9v9h-9ZM711 9h9v9h-9ZM675 18h9v9h-9ZM711 18h9v9h-9ZM675 27h9v9h-9ZM684 27h9v9h-9ZM693 27h9v9h-9ZM702 27h9v9h-9ZM675 36h9v9h-9ZM693 36h9v9h-9ZM675 45h9v9h-9ZM702 45h9v9h-9ZM675 54h9v9h-9ZM711 54h9v9h-9ZM729 0h9v9h-9ZM738 0h9v9h-9ZM747 0h9v9h-9ZM756 0h9v9h-9ZM765 0h9v9h-9ZM729 9h9v9h-9ZM729 18h9v9h-9ZM729 27h9v9h-9ZM738 27h9v9h-9ZM747 27h9v9h-9ZM756 27h9v9h-9ZM729 36h9v9h-9ZM729 45h9v9h-9ZM729 54h9v9h-9ZM738 54h9v9h-9ZM747 54h9v9h-9ZM756 54h9v9h-9ZM765 54h9v9h-9Z"/></svg></h1>
+    <p class="deck">A reference manual for people who design and build software.<br><strong>Written and illustrated by Dan Hollick.</strong></p>
+  </header>
+  <div class="rule" aria-hidden="true"></div>
+  <section class="hero-grid">
+    <article class="copy">
+      <p>Have you ever wondered how a touch screen knows you are touching it? Well, it has these layers of transparent metal electrodes embedded in the display. When your finger gets close to the screen it causes a disturbance in the magnetic field that the electrodes sense.</p>
+      <figure class="mini-figure" aria-label="Exploded touch grid illustration">
+        <span class="fig-no">FIG_002</span>
+        <svg viewBox="0 0 520 225" aria-hidden="true">
+          <g class="stroke" transform="translate(72 8)">
+            <path d="M155 18 283 79 155 140 27 79Z" fill="rgba(232,236,255,.35)"/>
+            <path d="M155 44 283 105 155 166 27 105Z"/>
+            <path d="M155 69 283 130 155 191 27 130Z"/>
+            <g fill="#244bf2" stroke="none" transform="translate(75 75) skewY(26) scale(1 .68)">
+              <rect width="22" height="22"/><rect x="44" width="22" height="22"/><rect x="88" width="22" height="22"/><rect x="132" width="22" height="22"/>
+              <rect x="22" y="22" width="22" height="22"/><rect x="66" y="22" width="22" height="22"/><rect x="110" y="22" width="22" height="22"/><rect x="154" y="22" width="22" height="22"/>
+              <rect y="44" width="22" height="22"/><rect x="44" y="44" width="22" height="22"/><rect x="88" y="44" width="22" height="22"/><rect x="132" y="44" width="22" height="22"/>
+            </g>
+          </g>
+        </svg>
+      </figure>
+      <p>Because the electrodes are laid out on a grid, they can report back the x and y co-ordinates of the disturbance to the operating system. Pretty neat.</p>
+      <p>Or maybe you've wondered why we call it a Gaussian blur? When we blur an image, we look at all the neighbouring pixels and multiply them by a matrix of weights called a kernel.</p>
+      <figure class="mini-figure" aria-label="Gaussian surface illustration">
+        <span class="fig-no">FIG_003</span>
+        <svg viewBox="0 0 520 225" aria-hidden="true">
+          <g transform="translate(70 18)" class="stroke-thin">
+            <path d="M62 163 192 102 322 163 192 222Z"/>
+            <path d="M62 163 192 222M88 151 218 210M114 139 244 198M140 127 270 186M166 115 296 174M192 102 322 163" opacity=".4"/>
+            <path d="M62 163 192 102M88 175 218 114M114 187 244 126M140 199 270 138M166 211 296 150M192 222 322 163" opacity=".4"/>
+            <path d="M62 163 C115 151 124 85 192 40 C260 85 269 151 322 163"/>
+            <path d="M88 175 C130 163 143 104 202 70 C250 102 266 157 296 174"/>
+            <path d="M114 187 C149 173 158 122 208 96 C245 121 255 164 270 186"/>
+            <path d="M140 199 C165 183 172 142 212 119 C238 141 242 174 244 198"/>
+          </g>
+        </svg>
+      </figure>
+    </article>
+
+    <figure class="blueprint-stage" aria-label="Animated exploded technical blueprint of a 3.5 inch floppy disk">
+      <svg id="blueprint" viewBox="0 0 1110 1050" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="bp-title bp-desc">
+        <title id="bp-title">Exploded 3.5 inch floppy disk blueprint</title>
+        <desc id="bp-desc">A blue isometric technical diagram whose parts separate from an assembled disk and reveal labels.</desc>
+
+        <g class="guides">
+          <path class="guide" d="M378 206V779"/>
+          <path class="guide" d="M773 205V800"/>
+          <path class="guide" d="M378 449V652"/>
+          <path class="guide" d="M773 451V652"/>
+          <path class="guide" d="M795 805 899 747"/>
+          <path class="guide" d="M374 804 272 864"/>
+          <path class="stroke-thin" d="m373 771 5 9 5-9m385 20 5 9 5-9"/>
+        </g>
+
+        <!-- TOP SHELL: pale blueprint body + inset label plate + shutter channel -->
+        <g class="part top">
+          <g class="ambient">
+            <path class="fill-ghost draw" d="M579 48 823 178 794 195 834 211 573 333 344 246 386 222 343 205 343 181Z"/>
+            <path class="stroke draw d2" d="M579 48 823 178 794 195 834 211 573 333 344 246 386 222 343 205 343 181Z"/>
+            <path class="stroke-thin draw d3" d="M343 181v18l14 7 10-1 20 10 10-4 18 8 9-5 149 58 220-103M344 246v9l229 88 261-123v-9" opacity=".78"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.55" d="M602 66 790 166 684 228q-14 9-29 2L493 157q-18-8-9-20Z"/>
+            <path class="stroke-thin" d="M602 66 790 166 684 228q-14 9-29 2L493 157q-18-8-9-20Zm-11 10L499 139q-8 6 5 12l155 70q11 5 21-1l96-56"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.5" d="m465 221 84 33-49 29-84-33Z"/>
+            <path class="stroke-thin" d="m464 225 69 27-35 20-69-27Z"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.45" d="m565 284 24 10-19 11-24-10Z"/>
+            <path class="stroke" d="m585 286 20 8-15 8 4-7-12-4Z"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.45" d="m558 60 19 8-12 7-19-8Z"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.45" d="m786 179 18 8-12 7-18-8Z"/>
+          </g>
+        </g>
+
+        <!-- UPPER DUST LINER -->
+        <g class="part liner-upper">
+          <g class="ambient">
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.55" fill-rule="evenodd" d="M580 285c90 0 163 40 163 91s-73 91-163 91c-36 0-68-6-94-16l64-37c9 2 19 3 30 3 33 0 60-18 60-41s-27-41-60-41-60 18-60 41c0 8 3 15 9 21l-73 42c-25-17-39-39-39-63 0-51 73-91 163-91Z"/>
+            <path class="stroke-thin draw" d="M580 285c90 0 163 40 163 91s-73 91-163 91c-36 0-68-6-94-16l64-37c9 2 19 3 30 3 33 0 60-18 60-41s-27-41-60-41-60 18-60 41c0 8 3 15 9 21l-73 42c-25-17-39-39-39-63 0-51 73-91 163-91Z"/>
+          </g>
+        </g>
+
+        <!-- LOWER DUST LINER sits visually behind the magnetic disk -->
+        <g class="part liner-lower">
+          <g class="ambient">
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.55" d="M580 522c90 0 163 40 163 91s-73 91-163 91c-36 0-68-6-94-16l64-37c9 2 19 3 30 3 33 0 60-18 60-41s-27-41-60-41-60 18-60 41c0 8 3 15 9 21l-73 42c-25-17-39-39-39-63 0-51 73-91 163-91Z"/>
+            <path class="stroke-thin draw d2" d="M580 522c90 0 163 40 163 91s-73 91-163 91c-36 0-68-6-94-16l64-37c9 2 19 3 30 3 33 0 60-18 60-41s-27-41-60-41-60 18-60 41c0 8 3 15 9 21l-73 42c-25-17-39-39-39-63 0-51 73-91 163-91Z"/>
+          </g>
+        </g>
+
+        <!-- MAGNETIC DISK -->
+        <g class="part disk">
+          <g class="ambient">
+            <ellipse class="disk-fill" cx="580" cy="526" rx="163" ry="84"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.6" cx="580" cy="526" rx="50" ry="27"/>
+            <ellipse class="stroke-thin" cx="580" cy="526" rx="43" ry="23"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.3" cx="580" cy="526" rx="12" ry="7"/>
+            <path class="stroke-thin" d="m599 516 16 7-11 6-16-7Zm12 6 9-6"/>
+            <g class="stroke-thin" opacity=".72" stroke="var(--paper)">
+              <path d="m450 488 17 10m28 4 16 9m31 7 17 10m57-22 18 10m30 7 17 10m22 6 17 10M451 552l17 10m31 7 17 10m84-10 18 10m30 6 17 10"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- BOTTOM SHELL -->
+        <g class="part bottom">
+          <g class="ambient">
+            <path class="fill-ghost draw" d="M373 790 580 689 818 797 781 820 823 838 581 968 340 865 382 840 341 824Z"/>
+            <path class="stroke draw d2" d="M373 790 580 689 818 797 781 820 823 838 581 968 340 865 382 840 341 824Z"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.65" cx="580" cy="823" rx="168" ry="109"/>
+            <ellipse class="stroke-thin" cx="580" cy="823" rx="160" ry="103"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.5" cx="580" cy="823" rx="55" ry="34"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.4" d="m449 856 52 22-35 20-52-22Z"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.4" d="m658 859 52 22-35 20-52-22Z"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.35" cx="371" cy="801" rx="11" ry="6"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.35" cx="774" cy="810" rx="11" ry="6"/>
+            <ellipse class="paper-fill" stroke="var(--blue)" stroke-width="1.35" cx="548" cy="701" rx="10" ry="6"/>
+            <path class="paper-fill" stroke="var(--blue)" stroke-width="1.3" d="m773 799 22 9-13 8-22-9Z"/>
+            <path class="stroke-thin" d="M340 865v9l241 103 242-130v-9" opacity=".75"/>
+          </g>
+        </g>
+
+        <!-- SHUTTER -->
+        <g class="part shutter"><g class="ambient"><path class="paper-fill" stroke="var(--blue)" stroke-width="1.6" fill-rule="evenodd" d="m222 873 111 44-69 39-111-44Zm27 35 45 18-22 12-45-18Z"/></g></g>
+
+        <!-- WRITE PROTECT TAB -->
+        <g class="part write-tab"><g class="ambient"><path class="paper-fill" stroke="var(--blue)" stroke-width="1.45" d="m899 747 23 9-16 9-23-9Z"/></g></g>
+
+        <!-- ANNOTATIONS -->
+        <g class="annotations">
+          <g><path class="leader" d="M536 60h-74"/><path d="m536 60-8-4v8Z" fill="var(--blue)"/><text class="label" x="386" y="64">HD NOTCH</text></g>
+          <g><path class="leader" d="M823 184h72"/><path d="m823 184 8-4v8Z" fill="var(--blue)"/><text class="label" x="906" y="188">TOP SHELL</text></g>
+          <g><path class="leader" d="M418 376H340"/><path d="m418 376-8-4v8Z" fill="var(--blue)"/><text class="label" x="223" y="380">DUST LINER</text></g>
+          <g><path class="leader" d="M417 526H340"/><path d="m417 526-8-4v8Z" fill="var(--blue)"/><text class="label" x="210" y="530">MAGNETIC DISK</text></g>
+          <g><path class="leader" d="M743 509h56"/><path d="m743 509 8-4v8Z" fill="var(--blue)"/><text class="label" x="813" y="513">MAGNETIC DISK</text></g>
+          <g><path class="leader" d="M630 536h169"/><text class="label" x="813" y="540">HUB</text></g>
+          <g><path class="leader" d="M418 570H340"/><path d="m418 570-8-4v8Z" fill="var(--blue)"/><text class="label" x="223" y="574">DUST LINER</text></g>
+          <g><path class="leader" d="M372 817H327"/><path d="m372 817-8-4v8Z" fill="var(--blue)"/><text class="label" x="208" y="821">BOTTOM SHELL</text></g>
+          <g><path class="leader" d="M818 807h59"/><path d="m818 807 8-4v8Z" fill="var(--blue)"/><text class="label" x="892" y="811">WRITE PROTECT NOTCH</text></g>
+          <g><path class="leader" d="M899 752h63"/><text class="label" x="875" y="727">WRITE PROTECT TAB</text></g>
+          <g><path class="leader" d="M246 918H143"/><text class="label" x="75" y="922">SHUTTER</text></g>
+        </g>
+      </svg>
+      <div class="controls" aria-label="Animation controls">
+        <button id="replay" type="button">REPLAY</button>
+        <span class="motion-note">SVG · NATIVE CSS/JS · REDUCED-MOTION SAFE</span>
+      </div>
+    </figure>
+  </section>
+  <p class="footer-note">BLUEPRINT MOTION STUDY · NATIVE SVG · RESPONSIVE · NO RASTER ANIMATION</p>
+</main>
+<script>
+(() => {
+  const root = document.documentElement;
+  const replay = document.querySelector('#replay');
+  const drawables = [...document.querySelectorAll('.draw')];
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  for (const el of drawables) {
+    try {
+      const length = Math.ceil(el.getTotalLength());
+      el.style.setProperty('--path-length', String(length));
+    } catch (_) {}
+  }
+
+  async function run() {
+    root.dataset.state = 'assembled';
+    root.dataset.drawn = '0';
+    await sleep(100);
+    root.dataset.drawn = '1';
+    await sleep(620);
+    root.dataset.state = 'exploded';
+    await sleep(2650);
+    window.__BLUEPRINT_READY__ = true;
+  }
+
+  window.BlueprintMotion = {
+    setState(state) { root.dataset.state = state; },
+    setDrawn(value) { root.dataset.drawn = value ? '1' : '0'; },
+    replay: run,
+    snapshot() {
+      root.dataset.drawn = '1';
+      root.dataset.state = 'snapshot';
+      window.__BLUEPRINT_READY__ = true;
+    }
+  };
+
+  replay.addEventListener('click', async () => {
+    window.__BLUEPRINT_READY__ = false;
+    root.dataset.state = 'assembled';
+    root.dataset.drawn = '0';
+    void document.body.offsetWidth;
+    await run();
+  });
+
+  if (window.__BLUEPRINT_TEST_MODE__) {
+    root.dataset.drawn = '1';
+    root.dataset.state = 'assembled';
+    window.__BLUEPRINT_READY__ = true;
+  } else if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.dataset.drawn = '1';
+    root.dataset.state = 'exploded';
+    window.__BLUEPRINT_READY__ = true;
+  } else {
+    run();
+  }
+})();
+</script>
+</body>
+</html>

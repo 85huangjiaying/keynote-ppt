@@ -1,0 +1,113 @@
+{
+  "project": "example-deck",
+  "canvas": [
+    1600,
+    900
+  ],
+  "color_contract": {
+    "color_source": "real-material",
+    "neutral_base": "#090B0D",
+    "primary_accent": "#36C6D3",
+    "secondary_accent": "#E1A446",
+    "secondary_accent_role": "warning-only",
+    "high_chroma_area_target": "under-12-percent",
+    "purple_usage": "none",
+    "cyan_usage": "semantic-only",
+    "gradient_meaning": "none",
+    "color_semantics": {
+      "active": "#36C6D3",
+      "warning": "#E1A446",
+      "boundary": "#78838B",
+      "evidence": "#F2F3F4"
+    }
+  },
+  "slides": [
+    {
+      "page": 1,
+      "claim": "本页的一句完整结论",
+      "hero_asset": {
+        "asset_id": "hero-01",
+        "role": "hero",
+        "subject_bbox_norm": [
+          0.45,
+          0.1,
+          0.48,
+          0.78
+        ],
+        "focal_point_norm": [
+          0.69,
+          0.48
+        ],
+        "visual_weight": "right-heavy",
+        "motion_direction": "radial",
+        "must_preserve": [
+          "中央核心",
+          "主要轨迹"
+        ],
+        "recommended_layout": "right-full-height",
+        "recommended_object_position": "67% 50%",
+        "mask_direction": "left-feather"
+      },
+      "qa": {
+        "rendered_in_browser": false,
+        "contact_sheet_reviewed": false,
+        "every_slide_reviewed_at_100_percent": false,
+        "title_overlap_free": false,
+        "text_clipping_free": false,
+        "subject_crop_safe": false,
+        "hard_image_edges_free": false,
+        "diagram_connections_valid": false,
+        "page_edge_check_passed": false,
+        "export_matches_preview": false,
+        "color_source_declared": false,
+        "default_blue_purple_palette_absent_or_justified": false,
+        "high_chroma_area_controlled": false,
+        "grayscale_hierarchy_passed": false,
+        "negative_space_intent_declared": false,
+        "accidental_dead_zone_free": false,
+        "support_layer_semantic": false,
+        "title_content_gap_safe": false,
+        "repeated_layout_signature_controlled": false,
+        "visual_weight_balanced": false,
+        "editable_delivery_or_exception_declared": false
+      },
+      "negative_space_contract": {
+        "density_mode": "speaker-led",
+        "primary_reading_task": "本页唯一主阅读任务",
+        "title_bbox_norm": [
+          0.06,
+          0.08,
+          0.46,
+          0.18
+        ],
+        "primary_content_bbox_norm": [
+          0.06,
+          0.32,
+          0.52,
+          0.42
+        ],
+        "hero_bbox_norm": [
+          0.58,
+          0.08,
+          0.38,
+          0.82
+        ],
+        "intentional_negative_space": [
+          {
+            "bbox_norm": [
+              0.46,
+              0.22,
+              0.1,
+              0.48
+            ],
+            "role": "breathing"
+          }
+        ],
+        "unassigned_voids": [],
+        "visual_weight_balance": "counterbalanced",
+        "support_layer_count": 1,
+        "repeated_module_signature": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "科技史感 PPT 设计器"
+  short_description: "用语义图形、机制解释与美术总监审稿制作高记忆度演示"
+  default_prompt: "使用 $tech-history-ppt-designer 先建立 Content、Diagram、Visible Text 与 Cover Contract，把关系和机制转成可复述图形，并用信息预算、视觉重量和局部材料场生成 Hero Asset、Signature Visual 与节奏分镜；通过语义图形、反伪界面和美术总监审稿后交付三个真实方向、五页系统预览或可编辑 PPTX。"

@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "source_batches": [
+    {
+      "id": "user-ai-ppt-notes-2026-07-16",
+      "type": "AI-generated course and livestream notes",
+      "handling": "method-only; promotional, lead-generation, software-menu and stale case data removed"
+    },
+    {
+      "id": "user-provided-visualization-skills-2026-07-17",
+      "type": "user-provided editorial concept diagram and blueprint SVG motion skills",
+      "handling": "method extraction only; visual examples and raster QA artifacts are not bundled"
+    },
+    {
+      "id": "user-visual-critique-2026-07-17",
+      "type": "user critique of generated slide chrome and filler microcopy",
+      "handling": "converted into visible-text and semantic-line contracts; no visual reference images bundled"
+    },
+    {
+      "id": "user-human-cover-benchmark-2026-07-17",
+      "type": "user-provided human-designed 16:9 team introduction cover",
+      "handling": "composition, information hierarchy, color-field and material methods extracted; source image not bundled"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "conclusion-before-layout",
+      "problem": "slides reproduce source paragraphs without a communicative point",
+      "decision": "identify purpose, one-sentence conclusion and necessary evidence before choosing a layout",
+      "mechanism": "a supported conclusion establishes reading priority and determines the visual relationship",
+      "preconditions": ["the source has been read in full", "scope and qualifiers remain visible"],
+      "failure_modes": ["invented claims", "lost subject or direction", "decorating an unresolved paragraph"],
+      "verification": ["a viewer can restate the conclusion and point to its evidence"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "content-strategy-and-visualization.md"
+    },
+    {
+      "id": "expectation-led-persuasion",
+      "problem": "a presentation describes the topic but does not answer the audience's decision criteria",
+      "decision": "map desired action, audience role, current judgment, doubts, risks and evidence order",
+      "mechanism": "evidence becomes persuasive when it resolves the listener's predicted objections",
+      "preconditions": ["the desired support behavior is explicit", "decision-makers and implementers are distinguished"],
+      "failure_modes": ["generic template content", "benefits without risk evidence", "execution detail presented to the wrong audience"],
+      "verification": ["the target audience can explain why the requested action is credible and useful"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "audience-expectation-and-narrative.md"
+    },
+    {
+      "id": "relationship-driven-visualization",
+      "problem": "keywords are converted into unrelated icons or decorative diagrams",
+      "decision": "choose visual grammar from time, comparison, inclusion, causality, process, space or evidence",
+      "mechanism": "position, length, connection and sequence expose relationships faster than repeated prose",
+      "preconditions": ["the relationship is known", "visual encoding preserves the original meaning"],
+      "failure_modes": ["SmartArt chosen by appearance", "equal objects given false hierarchy", "causality implied without evidence"],
+      "verification": ["the diagram can be read correctly without reconstructing the source paragraph"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "content-strategy-and-visualization.md"
+    },
+    {
+      "id": "concrete-reference-translation",
+      "problem": "abstract parameters and expert language have no perceptible scale for the audience",
+      "decision": "translate the value through a familiar scene, valid analogy, direct comparison or specific story",
+      "mechanism": "shared experience gives an unfamiliar quantity a usable reference point",
+      "preconditions": ["the reference is familiar to this audience", "the analogy preserves the important dimensions"],
+      "failure_modes": ["misleading comparison", "cultural mismatch", "story replacing necessary evidence"],
+      "verification": ["the audience can estimate the meaning without specialist vocabulary"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "content-strategy-and-visualization.md"
+    },
+    {
+      "id": "visual-language-matrix",
+      "problem": "pages drift because colors, fonts, materials, shapes and motion are decided independently",
+      "decision": "define semantic roles and forbidden defaults before building individual pages",
+      "mechanism": "stable roles create continuity while allowing layouts to change with content",
+      "preconditions": ["roles are tied to communication needs", "slide overrides remain exceptional"],
+      "failure_modes": ["every page repeats the same decoration", "style labels replace design reasoning", "mixed signature effects"],
+      "verification": ["random pages share a system without looking like duplicated templates"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "art-direction.md"
+    },
+    {
+      "id": "hierarchy-before-polish",
+      "problem": "dense text remains hard to scan after cosmetic formatting",
+      "decision": "extract information, group related items, assign hierarchy, then tune typography and spacing",
+      "mechanism": "logical grouping and contrast establish a reading path before surface styling",
+      "preconditions": ["related content is grouped", "important and supporting information are distinguished"],
+      "failure_modes": ["all text receives equal emphasis", "color replaces grouping", "small type compensates for excess content"],
+      "verification": ["the first reading path and information groups are clear at thumbnail and full size"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "typography-and-text.md"
+    },
+    {
+      "id": "invisible-grid-and-proximity",
+      "problem": "elements look individually aligned but the page has no shared structure",
+      "decision": "establish a canvas, content bounds and few stable axes; group by distance before drawing containers",
+      "mechanism": "alignment and proximity organize information without visible interface chrome",
+      "preconditions": ["the canvas and safe area are known", "grouping follows content relationships"],
+      "failure_modes": ["mixed alignment inside one region", "containers used for every group", "mathematical symmetry overriding visual balance"],
+      "verification": ["removing borders does not destroy grouping or reading order"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "canvas-and-layout.md"
+    },
+    {
+      "id": "conclusion-led-data-page",
+      "problem": "a chart displays values but leaves the audience to discover the point",
+      "decision": "state the supported finding, select the comparison that proves it and directly label the relevant data",
+      "mechanism": "the title establishes the question while visual emphasis connects the claim to evidence",
+      "preconditions": ["the data supports the claim", "baseline, scope and units are explicit"],
+      "failure_modes": ["overstated causality", "truncated baseline", "decorative chart type", "highlight without a conclusion"],
+      "verification": ["the viewer can cite the visible values that support the title"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "content-strategy-and-visualization.md"
+    },
+    {
+      "id": "image-as-evidence",
+      "problem": "pictures are added late as decoration and then obscured by generic masks",
+      "decision": "assign the image slot and evidentiary role before sourcing, cropping or generating the asset",
+      "mechanism": "composition can protect both the subject and the text when the slot is planned early",
+      "preconditions": ["the image contributes evidence, scene or irreplaceable material", "rights and provenance are known"],
+      "failure_modes": ["low-quality filler", "cultural mismatch", "heavy blur hiding a poor source", "unverified commercial use"],
+      "verification": ["removing the image weakens the argument, and the chosen crop preserves its subject"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "image-treatment-and-compositing.md"
+    },
+    {
+      "id": "semantic-motion",
+      "problem": "animation adds waiting and distraction without improving understanding",
+      "decision": "animate only explanation, object continuity, state change or attention order; group reveals by spoken claim",
+      "mechanism": "motion is useful when temporal order matches the presenter's reasoning",
+      "preconditions": ["the static slide is already complete", "the reveal has a clear narrative reason"],
+      "failure_modes": ["effect chosen for novelty", "serial playback creates dead time", "motion direction contradicts meaning"],
+      "verification": ["each interaction advances one restatable point and reduced-motion output remains complete"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "emil-craft-motion.md"
+    },
+    {
+      "id": "context-conditioned-style",
+      "problem": "industry labels are treated as automatic color, background and effect recipes",
+      "decision": "derive style from audience, display conditions, content evidence, brand constraints and available media",
+      "mechanism": "the same topic can require different visual behavior across projection, reading and decision contexts",
+      "preconditions": ["delivery conditions are recorded", "brand and cultural claims are verifiable"],
+      "failure_modes": ["medical always blue", "technology always dark", "academic always plain white", "city culture reduced to generic motifs"],
+      "verification": ["the design remains readable in its real environment and its materials can be explained from the content"],
+      "source_provenance": "user-ai-ppt-notes-2026-07-16",
+      "destination": "context-specific-patterns.md"
+    },
+    {
+      "id": "semantic-geometry-contract",
+      "problem": "a slide has polished composition but the diagram is only labels, generic nodes and decorative connectors",
+      "decision": "define one title-independent claim, semantic roles, verb relations and a geometry archetype before drawing",
+      "mechanism": "a visual model assigns every structural line, endpoint and arrow a role in the claim instead of using style tokens as a substitute",
+      "preconditions": ["the page has one core claim", "roles and relations can be named", "the chosen geometry matches the relation"],
+      "failure_modes": ["all systems use a center circle", "icons replace entities", "arrows have no action meaning", "the claim disappears when labels are hidden"],
+      "verification": ["with the title hidden, an unfamiliar viewer can restate the main relationship from the geometry"],
+      "source_provenance": "user-provided-visualization-skills-2026-07-17",
+      "destination": "semantic-diagram-and-mechanism-visualization.md"
+    },
+    {
+      "id": "research-first-mechanism-plate",
+      "problem": "a technical or system diagram looks plausible but invents parts, mixes variants or shows effects without causes",
+      "decision": "record the exact variant, functional goal, parts, constraints, state sequence, invariants and simplifications before rendering",
+      "mechanism": "shared anchors and one causal state model keep geometry, labels and transitions connected to the mechanism being taught",
+      "preconditions": ["the mechanism is understood from reliable material", "fixed and variable parts are distinguished", "simplifications are explicit"],
+      "failure_modes": ["invented internal geometry", "fixed parts animate", "effects precede causes", "qualitative diagrams claim simulation accuracy"],
+      "verification": ["parts map to real functions", "causal order and shared interfaces remain correct across states", "omitted detail is declared"],
+      "source_provenance": "user-provided-visualization-skills-2026-07-17",
+      "destination": "semantic-diagram-and-mechanism-visualization.md"
+    },
+    {
+      "id": "independent-semantic-visualization-gate",
+      "problem": "art-direction scoring and a clean final screenshot create false confidence in an incorrect or empty diagram",
+      "decision": "separate semantic visualization acceptance from art-direction review and test title hiding, role completeness, arrow verbs, anchors, causal order and simplification boundaries",
+      "mechanism": "an independent gate rejects model defects that color, spacing, motion polish and self-reported QA cannot detect",
+      "preconditions": ["a Diagram Contract exists", "the rendered result can be inspected without its title", "mechanism states are available when change is central"],
+      "failure_modes": ["a final frame hides wrong intermediate states", "decorative geometry passes visual review", "the page validates its own unsupported claim"],
+      "verification": ["semantic tests pass before art-direction scoring", "a failure returns to the model rather than surface polish"],
+      "source_provenance": "user-provided-visualization-skills-2026-07-17",
+      "destination": "semantic-diagram-and-mechanism-visualization.md"
+    },
+    {
+      "id": "visible-text-role-gate",
+      "problem": "tiny uppercase labels and secondary translations create interface atmosphere without adding information",
+      "decision": "allow visible microcopy only when it identifies a source, legal requirement, object, action, data value, navigation or real system status",
+      "mechanism": "assigning a visible role makes filler text auditable and forces important information into a readable hierarchy",
+      "preconditions": ["the page claim and visual model are known", "each visible label can name its information duty"],
+      "failure_modes": ["decorative English kicker", "redundant translation", "important explanation hidden in tiny gray text", "fake console status"],
+      "verification": ["removing unassigned microcopy does not reduce meaning", "assigned microcopy remains readable at the delivery distance"],
+      "source_provenance": "user-visual-critique-2026-07-17",
+      "destination": "anti-ai-chrome-and-microcopy.md"
+    },
+    {
+      "id": "semantic-line-gate",
+      "problem": "thin rules and underlines are added as a default sign of polish or technology",
+      "decision": "retain independent lines only when they encode a relation, axis, boundary, scale, measurement or trajectory",
+      "mechanism": "a line with a named structural role participates in the page model instead of simulating interface chrome",
+      "preconditions": ["the connected objects or measured field are explicit", "the line direction and endpoints match the claim"],
+      "failure_modes": ["title underline", "corner accent line", "line plus atmosphere label", "separator that duplicates spacing"],
+      "verification": ["deleting the line changes a relationship or reading operation", "the line remains legible without becoming the subject"],
+      "source_provenance": "user-visual-critique-2026-07-17",
+      "destination": "anti-ai-chrome-and-microcopy.md"
+    },
+    {
+      "id": "cover-information-austerity",
+      "problem": "a cover behaves like a summary page and accumulates subtitle, value propositions, version notes and decorative labels",
+      "decision": "limit the cover to title, temporal or contextual anchor, brand mark and an optional real taxonomy unless another role changes topic recognition",
+      "mechanism": "few non-overlapping information roles create identity and preserve negative space before the deck begins explaining",
+      "preconditions": ["the deck identity and audience are known", "detail can move to following slides or speaker notes"],
+      "failure_modes": ["cover as executive summary", "filler subtitle", "fake version metadata", "brand mark treated as a generic pill"],
+      "verification": ["the viewer can identify who or what, context or time, and brand without secondary explanation", "removing extra cover copy improves rather than harms recognition"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "asymmetric-mass-balance",
+      "problem": "cover composition defaults to equal left and right columns or mathematical symmetry",
+      "decision": "balance a text mass and a material mass using area, luminance, contrast, position and complexity rather than equal width",
+      "mechanism": "a smaller solid high-contrast title can counter a larger lower-contrast object, producing controlled asymmetry",
+      "preconditions": ["one dominant text entry and one dominant visual object are identified", "visual weight is reviewed in grayscale"],
+      "failure_modes": ["50/50 split", "two equal subjects", "symmetry used to hide weak hierarchy", "edge decoration added only to fill space"],
+      "verification": ["the page remains balanced at thumbnail size without mirrored dimensions", "the first visual entry remains intentional"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "contrast-inversion-hierarchy",
+      "problem": "the largest text automatically becomes primary and forces a conventional vertical title stack",
+      "decision": "allow a larger contextual anchor to recede through outline, low contrast and thin weight while a smaller solid title advances",
+      "mechanism": "fill, luminance and stroke weight can override size, creating foreground-background collision instead of component stacking",
+      "preconditions": ["the background anchor has a real temporal or contextual role", "the solid title remains readable over the overlap"],
+      "failure_modes": ["outline year used as decoration", "insufficient title contrast", "every page repeats oversized outline type", "layer overlap harms legibility"],
+      "verification": ["the title is read first despite not being largest", "the contextual anchor remains recognizable but secondary"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "localized-material-energy",
+      "problem": "dark technology covers spread gradient, glow, dots and noise across the entire canvas",
+      "decision": "concentrate high chroma, blur, grain and gradient inside one bounded material object plus at most one off-canvas echo",
+      "mechanism": "an inactive base field makes the energetic object scarce, while a cropped echo expands the visual world without creating another subject",
+      "preconditions": ["the material object has a topic-specific role", "base color and negative space are intentional"],
+      "failure_modes": ["full-screen gradient wallpaper", "unrelated corner glow", "multiple floating blobs", "copied object becomes a repeated decorative motif"],
+      "verification": ["most of the canvas remains visually quiet", "removing the object weakens identity", "the off-canvas echo supports balance or scale"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "dual-grid-alignment",
+      "problem": "all text, navigation and brand punctuation are forced into one content margin or exposed as visible guide lines",
+      "decision": "use an inner content grid for title and brand plus an outer perimeter grid for real taxonomy, page position or restrained brand punctuation",
+      "mechanism": "two related alignment fields create spatial scale and continuity without drawing interface chrome",
+      "preconditions": ["perimeter information has a real shared role", "body content remains inside a readable safe area"],
+      "failure_modes": ["tiny labels scattered without a band", "all elements share one rigid margin", "visible guide lines added to prove alignment"],
+      "verification": ["perimeter elements form one coherent system", "removing guide decorations does not weaken alignment"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "surface-substrate-pair",
+      "problem": "glass, film or translucent hero shapes disappear into the background or become generic gradient cards",
+      "decision": "pair the foreground surface with a bounded substrate that reveals its transparency, grain, edge falloff and occlusion",
+      "mechanism": "the substrate supplies contrast while the surface modulates it, making material behavior legible as an object",
+      "preconditions": ["the surface is the hero asset rather than a text container", "the substrate has a distinct structural role"],
+      "failure_modes": ["gradient orb behind every card", "surface and substrate have no occlusion", "glow replaces material edge evidence"],
+      "verification": ["the foreground visibly changes the substrate", "removing the substrate makes the material less legible for an explainable reason"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "visual-object-versus-container",
+      "problem": "anti-card rules mistakenly reject a rounded or glass-like hero object, or generic cards are relabeled as visual assets",
+      "decision": "classify a shape by duty, content dependence, spatial behavior and repetition before judging its outline",
+      "mechanism": "a material object can rotate, occlude and survive without internal copy, while a container exists to group content",
+      "preconditions": ["the shape's role can be stated", "its behavior is visible at thumbnail size"],
+      "failure_modes": ["empty gradient card called a hero", "four repeated material objects become a card wall", "all rounded shapes banned by appearance"],
+      "verification": ["removing internal content does not destroy a true object", "the object participates in scale, identity or mechanism rather than grouping"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    },
+    {
+      "id": "semantic-silence",
+      "problem": "large negative areas are treated as unfinished and filled with subtitles, rules, dots or explanatory microcopy",
+      "decision": "assign negative space a separation, protection, decay or pacing duty and leave it empty when that duty is active",
+      "mechanism": "quiet space preserves contrast between independent masses and creates a low-density opening beat for later narrative expansion",
+      "preconditions": ["the primary masses are already resolved", "the empty area supports reading or material falloff"],
+      "failure_modes": ["empty space without composition", "filler added because a corner feels vacant", "every slide forced to the same silence ratio"],
+      "verification": ["adding filler reduces clarity or tension", "the empty region can be described by the objects it separates or protects"],
+      "source_provenance": "user-human-cover-benchmark-2026-07-17",
+      "destination": "human-designed-cover-composition.md"
+    }
+  ],
+  "rejected_categories": [
+    { "id": "lead-generation", "examples": ["引流", "获客", "私域", "接单", "变现"], "reason": "business promotion is not a design method" },
+    { "id": "promotion", "examples": ["优惠", "抽奖", "社群福利", "购买入口"], "reason": "course promotion does not affect slide decisions" },
+    { "id": "software-operation", "examples": ["插件安装", "快捷工具栏", "逐按钮菜单"], "reason": "button paths are retained only when compatibility or validation depends on them" },
+    { "id": "stale-case-facts", "examples": ["旧市场数据", "客户名单", "未经核验排名"], "reason": "case facts are not durable methodology" }
+  ]
+}

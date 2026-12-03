@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>硬盘：找磁道还不够，还要等扇区转过来</title><style>
+:root{--paper:#fbfbfb;--blue:#1342ff;--soft:#b9c7fd;--pale:#eef1ff;--ink:#171717;--grid:rgba(19,66,255,.13);--mono:"Courier New",ui-monospace,monospace;--serif:Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:var(--serif);padding:22px}.plate{width:min(1500px,100%);margin:auto;border:1px dotted rgba(19,66,255,.32);background-image:radial-gradient(circle,var(--grid) .55px,transparent .7px);background-size:5px 5px;position:relative;overflow:hidden}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:680px}.canvas{min-width:0;display:grid;place-items:center;border-right:1px dotted rgba(19,66,255,.28)}svg{display:block;width:100%;height:auto;max-height:780px}svg *{vector-effect:non-scaling-stroke}.s{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.s2{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.paper{fill:var(--paper);stroke:var(--blue);stroke-width:1.5}.pale{fill:var(--pale);stroke:var(--blue);stroke-width:1.5}.soft{fill:var(--soft);stroke:var(--blue);stroke-width:1.5}.blue{fill:var(--blue)}.dash{fill:none;stroke:var(--blue);stroke-width:1.25;stroke-dasharray:7 6}.guide{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:3 4;opacity:.38}.label{font:17px/1 var(--mono);letter-spacing:1.1px;fill:var(--blue)}.micro{font:12px/1 var(--mono);letter-spacing:.65px;fill:var(--blue)}.tiny{font:10px/1 var(--mono);letter-spacing:.45px;fill:var(--blue)}.aside{padding:32px 28px;background:rgba(251,251,251,.86)}.eyebrow{font:11px/1 var(--mono);letter-spacing:1.2px;color:var(--blue);text-transform:uppercase}.aside h1{font:400 30px/1.06 var(--serif);margin:13px 0 20px}.aside p{font-size:15px;line-height:1.62;margin:0 0 18px}.aside ol{padding-left:20px;margin:14px 0 20px}.aside li{font-size:14px;line-height:1.5;margin:0 0 9px}.fact{border-top:1px dotted rgba(19,66,255,.38);padding-top:15px;margin-top:20px;font:11px/1.55 var(--mono);color:var(--blue)}.controls{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px dotted rgba(19,66,255,.32);font:12px/1 var(--mono);color:var(--blue);background:rgba(251,251,251,.94)}button{font:inherit;color:var(--blue);background:transparent;border:1px solid rgba(19,66,255,.55);padding:7px 10px;cursor:pointer}button:hover{background:var(--blue);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(19,66,255,.35);outline-offset:3px}input[type=range]{flex:1;accent-color:var(--blue);min-width:160px}.readout{min-width:64px;text-align:right}.meta{position:absolute;left:9px;top:10px;writing-mode:vertical-rl;font:10px/1 var(--mono);color:rgba(0,0,0,.45);z-index:3}@media(max-width:980px){body{padding:7px}.layout{grid-template-columns:1fr}.canvas{border-right:0;border-bottom:1px dotted rgba(19,66,255,.28)}.aside{padding:24px}.controls{flex-wrap:wrap}}
+</style></head><body><div class="plate"><span class="meta">FIG_06</span><div class="layout"><main class="canvas"><svg id="scene" role="img" aria-labelledby="scene-title scene-desc" viewBox="0 0 1000 650"><title id="scene-title">硬盘：找磁道还不够，还要等扇区转过来</title><desc id="scene-desc">可暂停、可拖动时间轴的技术原理动画。</desc><text class="label" x="55" y="55">HARD DISK DRIVE / SEEK + ROTATIONAL LATENCY</text><path class="guide" d="M55 70H945"/><g transform="translate(55 90)"><rect class="paper" x="0" y="0" width="890" height="500" rx="26"/><circle class="pale" cx="390" cy="250" r="190"/><g id="tracks"></g><circle class="soft" cx="390" cy="250" r="48"/><g id="platter"><path id="sector" fill="rgba(19,66,255,.18)" stroke="var(--blue)" stroke-width="1.4" d="M390 250 L570 215 A185 185 0 0 1 575 285Z"/></g><circle class="paper" cx="735" cy="355" r="50"/><g id="arm"><path class="soft" d="M735 340 470 225 458 253 727 372Z"/><circle class="paper" cx="469" cy="239" r="18"/><rect id="head" class="soft" x="443" y="229" width="24" height="20" rx="3"/></g><text class="micro" x="675" y="435">VOICE-COIL ACTUATOR</text><text class="micro" x="325" y="476">SPINDLE / PLATTER</text><g transform="translate(610 80)"><text class="micro">READ SIGNAL</text><path class="s" d="M0 120H230"/><path id="pulse" class="s2"/></g><text id="status" class="label" x="610" y="250"></text></g></svg></main><aside class="aside"><div class="eyebrow">Making Software-style validation</div><h1>硬盘：找磁道还不够，还要等扇区转过来</h1><p>机械硬盘读取数据包含两个不同的等待：执行器先把磁头摆到目标磁道附近，之后还要等旋转的盘片把目标扇区带到磁头下方。</p><ol><li>盘片由主轴持续旋转。</li><li>音圈执行器让磁头沿弧线跨越磁道。</li><li>目标扇区与磁头对齐后才出现读信号。</li></ol><div class="fact">动画把 seek 与 rotational latency 分开表达，磁头不会像“激光笔”一样穿过盘片中心。</div></aside><div class="controls"><button id="restart" type="button" aria-label="从头播放动画">RESTART</button><button id="toggle" type="button" aria-label="暂停动画">PAUSE</button><span>TIME</span><input id="progress" type="range" aria-label="动画时间轴" min="0" max="1" step="0.001" value="0"><span class="readout" id="readout" role="status" aria-live="off">0.00s</span></div></div></div><script>window.DURATION=5.2;</script><script>
+const tracks=document.querySelector('#tracks');for(let r=75;r<=180;r+=21){let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',390);c.setAttribute('cy',250);c.setAttribute('r',r);c.setAttribute('class','guide');tracks.append(c)}let state={};window.renderScene=p=>{const cycleP=p>=1?0:p,seekIn=cycleP<.1?0:cycleP<.3?MotionMath.ease((cycleP-.1)/.2):1,seekOut=cycleP<.7?1:cycleP<.9?MotionMath.ease((.9-cycleP)/.2):0,seekPosition=Math.min(seekIn,seekOut),atTarget=cycleP>=.3&&cycleP<=.7,armRotation=3+15*seekPosition,pivotX=735,pivotY=355,head0X=455,head0Y=239,dx=head0X-pivotX,dy=head0Y-pivotY,rt=armRotation*Math.PI/180,hx=pivotX+dx*Math.cos(rt)-dy*Math.sin(rt),hy=pivotY+dx*Math.sin(rt)+dy*Math.cos(rt),radius=Math.hypot(hx-390,hy-250),headAngle=(Math.atan2(hy-250,hx-390)*180/Math.PI+360)%360,targetRT=18*Math.PI/180,targetHX=pivotX+dx*Math.cos(targetRT)-dy*Math.sin(targetRT),targetHY=pivotY+dx*Math.sin(targetRT)+dy*Math.cos(targetRT),targetHeadAngle=(Math.atan2(targetHY-250,targetHX-390)*180/Math.PI+360)%360,readAt=.55,phase=targetHeadAngle-720*readAt,spin=720*cycleP+phase,sectorAngle=((spin%360)+360)%360,diff=((sectorAngle-headAngle+540)%360)-180,read=atTarget&&Math.abs(diff)<8;document.querySelector('#platter').setAttribute('transform',`rotate(${spin} 390 250)`);document.querySelector('#arm').setAttribute('transform',`rotate(${armRotation} 735 355)`);document.querySelector('#pulse').setAttribute('d',read?'M0 120H35L45 70 60 165 75 100 90 120H230':'M0 120H230');const phaseName=cycleP<.1||cycleP>=.9?'REST':cycleP<.3?'SEEK TO TARGET TRACK':cycleP<=.7?(read?'SECTOR UNDER HEAD / READ':'ON TRACK / WAIT FOR ROTATION'):'RETURN TO REST';document.querySelector('#status').textContent=phaseName;state={p:cycleP,spin,spinSin:Math.sin(spin*Math.PI/180),spinCos:Math.cos(spin*Math.PI/180),armRotation,hx,hy,radius,headAngle,sectorAngle,diff,seekPosition,atTarget,read,phaseName}};window.evaluateQA=()=>({topic:'hdd',checks:{headOverPlatter:state.radius>65&&state.radius<205,platterRotates:Number.isFinite(state.spinSin)&&Number.isFinite(state.spinCos),actuatorArc:state.armRotation>=3&&state.armRotation<=18,visualAlignment:!state.read||Math.abs(state.diff)<8,readOnlyAtTarget:!state.read||state.atTarget,closedRest:(state.p>=.1&&state.p<.9)||Math.abs(state.armRotation-3)<1e-9},metrics:state});</script><script>
+(() => {
+ const slider=document.querySelector('#progress');
+ const readout=document.querySelector('#readout');
+ const toggle=document.querySelector('#toggle');
+ const restart=document.querySelector('#restart');
+ let manual=false, paused=false, start=performance.now(), p=0, raf=0, renderCount=0;
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ const smooth=t=>t*t*(3-2*t);
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const durationSeconds=()=>{const n=Number(window.DURATION);return Number.isFinite(n)&&n>0?n:1};
+ const durationMs=()=>durationSeconds()*1000;
+ const cleanProgress=v=>{const n=Number(v);return Number.isFinite(n)?clamp(n):0};
+ window.MotionMath={clamp,lerp,smooth,ease};
+ function syncUI(){
+   slider.value=String(p);
+   const seconds=p*durationSeconds();
+   readout.textContent=seconds.toFixed(2)+'s';
+   slider.setAttribute('aria-valuenow',p.toFixed(3));
+   slider.setAttribute('aria-valuetext',seconds.toFixed(2)+' seconds');
+   toggle.textContent=(paused||manual)?'PLAY':'PAUSE';
+   toggle.setAttribute('aria-label',(paused||manual)?'播放动画':'暂停动画');
+ }
+ function render(){window.renderScene(p);renderCount++;syncUI()}
+ function updateFromClock(now=performance.now()){
+   const ms=durationMs();
+   p=((((now-start)%ms)+ms)%ms)/ms;
+ }
+ function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ function ensureLoop(){if(!raf&&!manual&&!paused)raf=requestAnimationFrame(loop)}
+ function loop(now){
+   raf=0;
+   if(manual||paused)return;
+   updateFromClock(now);
+   window.renderScene(p);renderCount++;syncUI();
+   ensureLoop();
+ }
+ function playFromCurrent(){
+   if(!manual&&!paused){ensureLoop();return}
+   manual=false;paused=false;start=performance.now()-p*durationMs();syncUI();ensureLoop();
+ }
+ function pauseAtCurrent(){
+   if(!manual&&!paused)updateFromClock(performance.now());
+   paused=true;manual=false;stopLoop();render();
+ }
+ function restartNow(){
+   stopLoop();manual=false;paused=false;p=0;start=performance.now();render();ensureLoop();
+ }
+ slider.addEventListener('input',()=>{stopLoop();manual=true;paused=true;p=cleanProgress(slider.value);render()});
+ toggle.addEventListener('click',()=>{if(paused||manual)playFromCurrent();else pauseAtCurrent()});
+ restart.addEventListener('click',restartNow);
+ window.Explainer={
+   setProgress(v){stopLoop();manual=true;paused=true;p=cleanProgress(v);render()},
+   getProgress(){return p},
+   isPlaying(){return !paused&&!manual},
+   play(){playFromCurrent()},
+   pause(){pauseAtCurrent()},
+   restart(){restartNow()},
+   qa(){return window.evaluateQA()},
+   debug(){return {rafActive:Boolean(raf),renderCount,manual,paused,durationSeconds:durationSeconds()}}
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){manual=true;paused=true;p=.5}
+ render();window.__EXPLAINER_READY__=true;ensureLoop();
+})();
+</script></body></html>
